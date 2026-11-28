@@ -1,4 +1,5 @@
-import { useState, FormEvent } from "react";
+import { useState } from "react";
+import type { SyntheticEvent } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import "./Header.css";
 
