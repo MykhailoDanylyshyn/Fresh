@@ -2,24 +2,25 @@ import { useState } from "react";
 import type { SyntheticEvent } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import "./Header.css";
+import logo from "../../assets/logo.png";
 
 type NavItem = { label: string; to: string; variant?: "accent" | "sale" };
 
-// Пункти меню. Поки це статичний масив; пізніше можна підтягувати категорії з GET /api/categories
+// РџСѓРЅРєС‚Рё РјРµРЅСЋ. РџРѕРєРё С†Рµ СЃС‚Р°С‚РёС‡РЅРёР№ РјР°СЃРёРІ; РїС–Р·РЅС–С€Рµ РјРѕР¶РЅР° РїС–РґС‚СЏРіСѓРІР°С‚Рё РєР°С‚РµРіРѕСЂС–С— Р· GET /api/categories
 const NAV_ITEMS: NavItem[] = [
-    { label: "Різдво", to: "/catalog?category=christmas", variant: "accent" },
-    { label: "Дівчата", to: "/catalog?category=girls" },
-    { label: "Хлопчики", to: "/catalog?category=boys" },
-    { label: "Немовлята", to: "/catalog?category=babies" },
-    { label: "Жінки", to: "/catalog?category=women" },
-    { label: "Чоловіки", to: "/catalog?category=men" },
-    { label: "Дім", to: "/catalog?category=home" },
-    { label: "Бренди", to: "/brands" },
-    { label: "Оформлення", to: "/checkout", variant: "sale" },
+    { label: "Р С–Р·РґРІРѕ", to: "/catalog?category=christmas", variant: "accent" },
+    { label: "Р”С–РІС‡Р°С‚Р°", to: "/catalog?category=girls" },
+    { label: "РҐР»РѕРїС‡РёРєРё", to: "/catalog?category=boys" },
+    { label: "РќРµРјРѕРІР»СЏС‚Р°", to: "/catalog?category=babies" },
+    { label: "Р–С–РЅРєРё", to: "/catalog?category=women" },
+    { label: "Р§РѕР»РѕРІС–РєРё", to: "/catalog?category=men" },
+    { label: "Р”С–Рј", to: "/catalog?category=home" },
+    { label: "Р‘СЂРµРЅРґРё", to: "/brands" },
+    { label: "РћС„РѕСЂРјР»РµРЅРЅСЏ", to: "/checkout", variant: "sale" },
 ];
 
 type HeaderProps = {
-    cartCount?: number; // кількість товарів у кошику (пізніше береться з контексту/стора кошика)
+    cartCount?: number; // РєС–Р»СЊРєС–СЃС‚СЊ С‚РѕРІР°СЂС–РІ Сѓ РєРѕС€РёРєСѓ (РїС–Р·РЅС–С€Рµ Р±РµСЂРµС‚СЊСЃСЏ Р· РєРѕРЅС‚РµРєСЃС‚Сѓ/СЃС‚РѕСЂР° РєРѕС€РёРєР°)
 };
 
 export default function Header({ cartCount = 0 }: HeaderProps) {
@@ -34,10 +35,10 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
 
     return (
         <header className="site-header">
-            {/* Верхня чорна смуга */}
+            {/* Р’РµСЂС…РЅСЏ С‡РѕСЂРЅР° СЃРјСѓРіР° */}
             <div className="topbar">
                 <div className="topbar__payments">
-                    <span>Ми приймаємо</span>
+                    <span>РњРё РїСЂРёР№РјР°С”РјРѕ</span>
                     <span className="pay pay--visa">VISA</span>
                     <span className="pay pay--mc">
                         <i /><i />
@@ -45,20 +46,20 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                     <span className="pay">Pay</span>
                     <span className="pay">G Pay</span>
                 </div>
-                <span className="topbar__flag" title="Українська" aria-label="Українська" />
+                <span className="topbar__flag" title="РЈРєСЂР°С—РЅСЃСЊРєР°" aria-label="РЈРєСЂР°С—РЅСЃСЊРєР°" />
             </div>
 
-            {/* Пошук / логотип / іконки */}
+            {/* РџРѕС€СѓРє / Р»РѕРіРѕС‚РёРї / С–РєРѕРЅРєРё */}
             <div className="mainbar">
                 <form className="search" onSubmit={handleSearch} role="search">
                     <input
                         type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="пошук чого завгодно тут..."
-                        aria-label="Пошук товарів"
+                        placeholder="РїРѕС€СѓРє С‡РѕРіРѕ Р·Р°РІРіРѕРґРЅРѕ С‚СѓС‚..."
+                        aria-label="РџРѕС€СѓРє С‚РѕРІР°СЂС–РІ"
                     />
-                    <button type="submit" aria-label="Шукати">
+                    <button type="submit" aria-label="РЁСѓРєР°С‚Рё">
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                             <circle cx="10.5" cy="10.5" r="6.5" />
                             <path d="M15.5 15.5 21 21" />
@@ -66,18 +67,18 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                     </button>
                 </form>
 
-                <Link to="/" className="logo" aria-label="Fresh — на головну">
+                <Link to="/" className="logo" aria-label="Fresh вЂ” РЅР° РіРѕР»РѕРІРЅСѓ">
                     FRESH
                 </Link>
 
                 <div className="actions">
-                    <Link to="/account" aria-label="Особистий кабінет">
+                    <Link to="/account" aria-label="РћСЃРѕР±РёСЃС‚РёР№ РєР°Р±С–РЅРµС‚">
                         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="8" r="4" />
                             <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" />
                         </svg>
                     </Link>
-                    <Link to="/cart" className="cart" aria-label={`Кошик, товарів: ${cartCount}`}>
+                    <Link to="/cart" className="cart" aria-label={`РљРѕС€РёРє, С‚РѕРІР°СЂС–РІ: ${cartCount}`}>
                         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M5 8h14l-1 12H6z" />
                             <path d="M9 8V6a3 3 0 0 1 6 0v2" />
@@ -87,8 +88,8 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                 </div>
             </div>
 
-            {/* Головне меню */}
-            <nav className="mainnav" aria-label="Головне меню">
+            {/* Р“РѕР»РѕРІРЅРµ РјРµРЅСЋ */}
+            <nav className="mainnav" aria-label="Р“РѕР»РѕРІРЅРµ РјРµРЅСЋ">
                 <ul>
                     {NAV_ITEMS.map((item) => (
                         <li key={item.to}>
