@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { SyntheticEvent } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Header.css";
 import logo from "../../assets/logo.png";
 
@@ -27,6 +27,9 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
     const [query, setQuery] = useState("");
     const navigate = useNavigate();
 
+    const location = useLocation();
+    const current = location.pathname + location.search;
+
     const handleSearch = (e: FormEvent) => {
         e.preventDefault();
         const q = query.trim();
@@ -43,7 +46,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                     <span className="pay pay--mc">
                         <i /><i />
                     </span>
-                    <span className="pay">Pay</span>
+                    <span className="pay"> Pay</span>
                     <span className="pay">G Pay</span>
                 </div>
                 <span className="topbar__flag" title="Українська" aria-label="Українська" />
@@ -68,7 +71,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                 </form>
 
                 <Link to="/" className="logo" aria-label="Fresh — на головну">
-                    FRESH
+                    <img src={logo} alt="Fresh" />
                 </Link>
 
                 <div className="actions">
@@ -93,12 +96,12 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                 <ul>
                     {NAV_ITEMS.map((item) => (
                         <li key={item.to}>
-                            <NavLink
+                            <Link
                                 to={item.to}
-                                className={`mainnav__link${item.variant ? ` mainnav__link--${item.variant}` : ""}`}
+                                className={`mainnav__link${item.variant ? ` mainnav__link--${item.variant}` : ""}${current === item.to ? " active" : ""}`}
                             >
                                 {item.label}
-                            </NavLink>
+                            </Link>
                         </li>
                     ))}
                 </ul>

@@ -1,8 +1,9 @@
 ﻿:root {
-    --header-accent: #8a6a2c; /* золотистий (логотип, "Різдво") */
-    --header-sale: #d4163c; /* червоний ("Оформлення") */
+    --header-accent: #8a6a2c; /* золотистий */
+    --header-accent-dark: #6f5322;
+    --header-sale: #d4163c; /* червоний */
     --header-text: #111;
-    --header-field: #f1f1f1;
+    --header-field: #f3f3f3;
 }
 
 .site-header {
@@ -12,12 +13,13 @@
     position: sticky;
     top: 0;
     z-index: 100;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* ---------- верхня чорна смуга ---------- */
 .topbar {
     position: relative;
-    height: 33px;
+    height: 44px;
     background: #000;
     color: #fff;
     display: flex;
@@ -28,52 +30,58 @@
 .topbar__payments {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-family: "Times New Roman", serif;
+    gap: 10px;
+    font-size: 15px;
+    letter-spacing: 0.03em;
 }
 
 .pay {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 24px;
-    height: 16px;
-    padding: 0 4px;
-    border-radius: 3px;
+    min-width: 38px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 4px;
     background: #fff;
     color: #333;
-    font: 700 8px/1 Arial, sans-serif;
+    font: 700 12px/1 Arial, sans-serif;
 }
 
 .pay--visa {
-    min-width: 36px;
+    min-width: 54px;
     color: #1a1f71;
-    font-size: 10px;
+    font-size: 15px;
     font-style: italic;
 }
 
 .pay--mc i {
-    width: 9px;
-    height: 9px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: #eb001b;
 }
 
     .pay--mc i + i {
         background: #f79e1b;
-        margin-left: -3px;
+        margin-left: -5px;
         opacity: 0.9;
     }
 
 .topbar__flag {
     position: absolute;
-    right: 48px;
-    width: 20px;
-    height: 20px;
+    right: 56px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: linear-gradient(#0057b8 50%, #ffd700 50%);
+    cursor: pointer;
+    transition: transform 0.2s;
 }
+
+    .topbar__flag:hover {
+        transform: scale(1.12);
+    }
 
 /* ---------- пошук / логотип / іконки ---------- */
 .mainbar {
@@ -81,31 +89,40 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 62px;
-    padding: 0 48px 0 73px;
+    height: 104px;
+    padding: 0 56px;
 }
 
 .search {
     display: flex;
     align-items: center;
-    width: 394px;
-    height: 44px;
+    width: 520px;
+    max-width: 38vw;
+    height: 58px;
     background: var(--header-field);
-    border-radius: 3px;
-    padding: 0 12px 0 13px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 0 18px 0 22px;
+    transition: border-color 0.2s, background 0.2s;
 }
+
+    .search:focus-within {
+        background: #fff;
+        border-color: var(--header-accent);
+    }
 
     .search input {
         flex: 1;
         border: 0;
         outline: 0;
         background: transparent;
-        font-size: 13px;
+        font-size: 17px;
+        color: var(--header-text);
         min-width: 0;
     }
 
         .search input::placeholder {
-            color: #555;
+            color: #666;
         }
 
     .search button {
@@ -115,28 +132,76 @@
         cursor: pointer;
         color: var(--header-text);
         display: flex;
+        transition: color 0.2s;
     }
 
+        .search button:hover {
+            color: var(--header-accent);
+        }
+
+    .search svg {
+        width: 30px;
+        height: 30px;
+    }
+
+/* логотип */
 .logo {
     position: absolute;
     left: 50%;
-    transform: translateX(-50%);
-    font-size: 28px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    color: var(--header-accent);
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
     text-decoration: none;
+    transition: opacity 0.2s;
+    }
+
+    .site-header .logo img {
+        display: block;
+        height: 200px !important;
+        width: auto !important;
+        max-width: 320px;
+        object-fit: contain;
+    }
+
+    .logo img {
+        height: 64px;
+        width: auto;
+        display: block;
+    }
+
+.logo__slogan {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #555;
+    white-space: nowrap;
 }
 
+/* іконки справа */
 .actions {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 44px;
 }
 
     .actions a {
         color: var(--header-text);
         display: flex;
+        transition: color 0.2s, transform 0.2s;
+    }
+
+        .actions a:hover {
+            color: var(--header-accent);
+            transform: translateY(-2px);
+        }
+
+    .actions svg {
+        width: 38px;
+        height: 38px;
     }
 
 .cart {
@@ -146,22 +211,23 @@
 .cart__count {
     position: absolute;
     left: 50%;
-    bottom: 4px;
+    bottom: 7px;
     transform: translateX(-50%);
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
     line-height: 1;
 }
 
-/* ---------- меню ---------- */
+/* ---------- головне меню ---------- */
 .mainnav {
-    height: 42px;
+    height: 62px;
+    border-top: 1px solid #eee;
 }
 
     .mainnav ul {
         display: flex;
         justify-content: center;
-        gap: 60px;
+        gap: 64px;
         height: 100%;
         margin: 0;
         padding: 0;
@@ -174,17 +240,33 @@
     }
 
 .mainnav__link {
-    font-size: 14px;
+    position: relative;
+    padding: 8px 0;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;
     color: var(--header-text);
-    transition: opacity 0.15s;
+    transition: color 0.2s;
 }
 
-    .mainnav__link:hover {
-        opacity: 0.6;
+    .mainnav__link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 3px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+    }
+
+    .mainnav__link:hover::after,
+    .mainnav__link.active::after {
+        transform: scaleX(1);
     }
 
 .mainnav__link--accent {
@@ -196,38 +278,94 @@
 }
 
 /* ---------- адаптив ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1500px) {
+    .mainnav ul {
+        gap: 40px;
+    }
+
+    .mainnav__link {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1200px) {
     .mainbar {
-        padding: 0 20px;
+        padding: 0 24px;
+        height: 92px;
     }
 
     .search {
-        width: 240px;
+        width: 300px;
+        height: 52px;
     }
 
+    .logo {
+        font-size: 36px;
+    }
+
+    .actions {
+        gap: 28px;
+    }
+
+        .actions svg {
+            width: 32px;
+            height: 32px;
+        }
+
     .mainnav ul {
-        gap: 24px;
+        gap: 28px;
         overflow-x: auto;
         justify-content: flex-start;
-        padding: 0 20px;
+        padding: 0 24px;
     }
 
     .mainnav__link {
         white-space: nowrap;
-        font-size: 12px;
-    }
-}
-
-@media (max-width: 700px) {
-    .logo {
-        font-size: 22px;
-    }
-
-    .search {
-        width: 150px;
+        font-size: 15px;
     }
 
     .topbar__flag {
-        right: 16px;
+        right: 24px;
+    }
+}
+
+@media (max-width: 760px) {
+    .mainbar {
+        padding: 0 14px;
+    }
+
+    .search {
+        width: 170px;
+        max-width: 40vw;
+        padding: 0 12px;
+    }
+
+        .search input {
+            font-size: 14px;
+        }
+
+    .logo {
+        font-size: 26px;
+    }
+
+        .logo img {
+            height: 44px;
+        }
+
+    .logo__slogan {
+        display: none;
+    }
+
+    .actions {
+        gap: 16px;
+    }
+
+        .actions svg {
+            width: 28px;
+            height: 28px;
+        }
+
+    .topbar__payments span:first-child {
+        display: none;
     }
 }
