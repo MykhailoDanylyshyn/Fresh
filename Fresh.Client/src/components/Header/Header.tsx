@@ -2,6 +2,10 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Header.css";
+import visaLogo from "../../assets/visa.svg";
+import mastercardLogo from "../../assets/mastercard.svg";
+import applePayLogo from "../../assets/applepay.svg";
+import googlePayLogo from "../../assets/googlepay.svg";
 import logoUk from "../../assets/logo-uk.png";
 import logoEn from "../../assets/logo-en.png";
 import logoRu from "../../assets/logo-ru.png";
@@ -61,12 +65,18 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
             <div className="topbar">
                 <div className="topbar__payments">
                     <span>{t("header.weAccept")}</span>
-                    <span className="pay pay--visa">VISA</span>
-                    <span className="pay pay--mc">
-                        <i /><i />
+                    <span className="pay pay--visa" aria-label="Visa">
+                        <img src={visaLogo} alt="Visa" />
                     </span>
-                    <span className="pay"> Pay</span>
-                    <span className="pay">G Pay</span>
+                    <span className="pay pay--mc" aria-label="Mastercard">
+                        <img src={mastercardLogo} alt="Mastercard" />
+                    </span>
+                    <span className="pay pay--apple" aria-label="Apple Pay">
+                        <img src={applePayLogo} alt="Apple Pay" />
+                    </span>
+                    <span className="pay pay--google" aria-label="Google Pay">
+                        <img src={googlePayLogo} alt="Google Pay" />
+                    </span>
                 </div>
                 <div className="language-switcher">
                     <button
