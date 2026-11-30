@@ -1,22 +1,38 @@
 import { useState } from "react";
-import type { SyntheticEvent } from "react";
+import type { FormEvent } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Header.css";
-import logo from "../../assets/logo.png";
+import logoUk from "../../assets/logo-uk.png";
+import logoEn from "../../assets/logo-en.png";
+import logoRu from "../../assets/logo-ru.png";
+import { useLanguage } from "../../i18n/LanguageContext";
+import { LANGS, LANG_LABELS } from "../../i18n/translations";
+import type { Lang, TranslationKey } from "../../i18n/translations";
 
-type NavItem = { label: string; to: string; variant?: "accent" | "sale" };
+type NavItem = { label: TranslationKey; to: string; variant?: "accent" | "sale" };
 
-// Пункти меню. Поки це статичний масив; пізніше можна підтягувати категорії з GET /api/categories
+const LANGUAGE_LOGOS: Record<Lang, string> = {
+    uk: logoUk,
+    en: logoEn,
+    ru: logoRu,
+};
+
+const LANGUAGE_FLAGS: Record<Lang, string> = {
+    uk: "uk",
+    en: "en",
+    ru: "ru",
+};
+
 const NAV_ITEMS: NavItem[] = [
-    { label: "Різдво", to: "/catalog?category=christmas", variant: "accent" },
-    { label: "Дівчата", to: "/catalog?category=girls" },
-    { label: "Хлопчики", to: "/catalog?category=boys" },
-    { label: "Немовлята", to: "/catalog?category=babies" },
-    { label: "Жінки", to: "/catalog?category=women" },
-    { label: "Чоловіки", to: "/catalog?category=men" },
-    { label: "Дім", to: "/catalog?category=home" },
-    { label: "Бренди", to: "/brands" },
-    { label: "Оформлення", to: "/checkout", variant: "sale" },
+    { label: "nav.christmas", to: "/catalog?category=christmas", variant: "accent" },
+    { label: "nav.girls", to: "/catalog?category=girls" },
+    { label: "nav.boys", to: "/catalog?category=boys" },
+    { label: "nav.babies", to: "/catalog?category=babies" },
+    { label: "nav.women", to: "/catalog?category=women" },
+    { label: "nav.men", to: "/catalog?category=men" },
+    { label: "nav.home", to: "/catalog?category=home" },
+    { label: "nav.brands", to: "/brands" },
+    { label: "nav.checkout", to: "/checkout", variant: "sale" },
 ];
 
 type HeaderProps = {
@@ -25,7 +41,10 @@ type HeaderProps = {
 
 export default function Header({ cartCount = 0 }: HeaderProps) {
     const [query, setQuery] = useState("");
+    const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
     const navigate = useNavigate();
+    const { t, lang, setLang } = useLanguage();
+    const logo = LANGUAGE_LOGOS[lang];
 
     const location = useLocation();
     const current = location.pathname + location.search;
@@ -41,7 +60,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
             {/* Верхня чорна смуга */}
             <div className="topbar">
                 <div className="topbar__payments">
-                    <span>Ми приймаємо</span>
+                    <span>{t("header.weAccept")}</span>
                     <span className="pay pay--visa">VISA</span>
                     <span className="pay pay--mc">
                         <i /><i />
@@ -49,7 +68,39 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                     <span className="pay"> Pay</span>
                     <span className="pay">G Pay</span>
                 </div>
-                <span className="topbar__flag" title="Українська" aria-label="Українська" />
+                <div className="language-switcher">
+                    <button
+                        type="button"
+                        className="topbar__flag"
+                        title={t("header.language")}
+                        aria-label={t("header.language")}
+                        aria-haspopup="menu"
+                        aria-expanded={isLanguageMenuOpen}
+                        onClick={() => setIsLanguageMenuOpen((isOpen) => !isOpen)}
+                    >
+                        <span className={`language-flag language-flag--${LANGUAGE_FLAGS[lang]} language-flag--current`} aria-hidden="true" />
+                    </button>
+                    {isLanguageMenuOpen && (
+                        <div className="language-menu" role="menu" aria-label={t("header.language")}>
+                            {LANGS.map((code) => (
+                                <button
+                                    key={code}
+                                    type="button"
+                                    role="menuitemradio"
+                                    aria-checked={lang === code}
+                                    className={`language-menu__option${lang === code ? " language-menu__option--active" : ""}`}
+                                    onClick={() => {
+                                        setLang(code);
+                                        setIsLanguageMenuOpen(false);
+                                    }}
+                                >
+                                    <span className={`language-flag language-flag--${LANGUAGE_FLAGS[code]}`} aria-hidden="true" />
+                                    <span>{LANG_LABELS[code]}</span>
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
             </div>
 
             {/* Пошук / логотип / іконки */}
@@ -59,10 +110,10 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                         type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="пошук чого завгодно тут..."
-                        aria-label="Пошук товарів"
+                        placeholder={t("header.searchPlaceholder")}
+                        aria-label={t("header.searchLabel")}
                     />
-                    <button type="submit" aria-label="Шукати">
+                    <button type="submit" aria-label={t("header.searchButton")}>
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                             <circle cx="10.5" cy="10.5" r="6.5" />
                             <path d="M15.5 15.5 21 21" />
@@ -70,18 +121,18 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                     </button>
                 </form>
 
-                <Link to="/" className="logo" aria-label="Fresh — на головну">
+                <Link to="/" className="logo" aria-label={t("header.homeLabel")}>
                     <img src={logo} alt="Fresh" />
                 </Link>
 
                 <div className="actions">
-                    <Link to="/account" aria-label="Особистий кабінет">
+                    <Link to="/account" aria-label={t("header.account")}>
                         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="8" r="4" />
                             <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" />
                         </svg>
                     </Link>
-                    <Link to="/cart" className="cart" aria-label={`Кошик, товарів: ${cartCount}`}>
+                    <Link to="/cart" className="cart" aria-label={t("header.cartItems", { count: cartCount })}>
                         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M5 8h14l-1 12H6z" />
                             <path d="M9 8V6a3 3 0 0 1 6 0v2" />
@@ -92,7 +143,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
             </div>
 
             {/* Головне меню */}
-            <nav className="mainnav" aria-label="Головне меню">
+            <nav className="mainnav" aria-label={t("header.mainMenu")}>
                 <ul>
                     {NAV_ITEMS.map((item) => (
                         <li key={item.to}>
@@ -100,7 +151,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                                 to={item.to}
                                 className={`mainnav__link${item.variant ? ` mainnav__link--${item.variant}` : ""}${current === item.to ? " active" : ""}`}
                             >
-                                {item.label}
+                                {t(item.label)}
                             </Link>
                         </li>
                     ))}
