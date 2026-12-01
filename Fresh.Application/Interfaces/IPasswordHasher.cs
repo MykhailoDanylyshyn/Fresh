@@ -1,7 +1,7 @@
-namespace Fresh.Application.Interfaces;
+namespace Fresh.Application.Abstractions;
 
 public interface IPasswordHasher
 {
-    string HashPassword(string password);
-    bool VerifyPassword(string password, string storedHash);
+    (string Hash, string Salt) HashPassword(string password);
+    bool VerifyPassword(string password, string? hash, string? salt);
 }

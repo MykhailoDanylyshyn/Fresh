@@ -1,3 +1,4 @@
+using Fresh.Application.Abstractions;
 using Fresh.Application.DTOs;
 using Fresh.Application.Interfaces;
 
@@ -24,13 +25,12 @@ public sealed class LoginUserUseCase
         var identifier = request.EmailOrUserName.Trim();
         var user = await _userRepository.GetByEmailOrUserNameAsync(identifier.ToLowerInvariant(), identifier, ct);
 
-        // Одинаковое сообщение для несуществующего юзера и неверного пароля — чтобы не палить, есть ли аккаунт
-        if (user is null || !_passwordHasher.VerifyPassword(request.Password, user.PasswordHash))
+        if (user is null || !_passwordHasher.VerifyPassword(request.Password, user.Password, user.Salt))
         {
             throw new UnauthorizedAccessException("Invalid credentials.");
         }
 
         var token = _tokenGenerator.GenerateToken(user);
-        return new AuthResponse(user.Id, user.Email, user.UserName, user.Role, token);
+        return new AuthResponse(user.UserId, user.Email, user.Login, user.Role.ToString(), token);
     }
 }
