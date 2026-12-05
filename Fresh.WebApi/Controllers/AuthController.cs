@@ -1,6 +1,5 @@
 using Fresh.Application.DTOs;
 using Fresh.Application.UseCases;
-using Fresh.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using LoginRequest = Fresh.Application.DTOs.LoginRequest;
 using RegisterRequest = Fresh.Application.DTOs.RegisterRequest;
