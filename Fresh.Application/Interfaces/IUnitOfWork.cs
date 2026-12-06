@@ -17,6 +17,14 @@ public interface IUnitOfWork
     IRepository<Payment> Payments { get; }
     IRepository<SeasonalCollection> SeasonalCollections { get; }
     IRepository<CollectionProduct> CollectionProducts { get; }
+    IRepository<Cart> Carts { get; }
+    IRepository<CartItem> CartItems { get; }
+
+    Task<bool> BrandHasProducts(int brandId);
+    Task<bool> CategoryHasProducts(int categoryId);
+
+    Task<bool> CategoryHasSizeOptions(int categoryId);
+
 
     Task Save();
 }
