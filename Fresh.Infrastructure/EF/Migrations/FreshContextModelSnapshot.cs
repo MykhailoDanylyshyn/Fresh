@@ -39,6 +39,52 @@ namespace Fresh.Infrastructure.EF.Migrations
                     b.ToTable("Brands");
                 });
 
+            modelBuilder.Entity("Fresh.Domain.Entities.Cart", b =>
+                {
+                    b.Property<int>("CartId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartId"));
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CartId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Carts");
+                });
+
+            modelBuilder.Entity("Fresh.Domain.Entities.CartItem", b =>
+                {
+                    b.Property<int>("CartItemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartItemId"));
+
+                    b.Property<int>("CartId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductSizeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("CartItemId");
+
+                    b.HasIndex("ProductSizeId");
+
+                    b.HasIndex("CartId", "ProductSizeId")
+                        .IsUnique();
+
+                    b.ToTable("CartItems");
+                });
+
             modelBuilder.Entity("Fresh.Domain.Entities.Category", b =>
                 {
                     b.Property<int>("CategoryId")
@@ -450,6 +496,36 @@ namespace Fresh.Infrastructure.EF.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Fresh.Domain.Entities.Cart", b =>
+                {
+                    b.HasOne("Fresh.Domain.Entities.User", "User")
+                        .WithOne()
+                        .HasForeignKey("Fresh.Domain.Entities.Cart", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Fresh.Domain.Entities.CartItem", b =>
+                {
+                    b.HasOne("Fresh.Domain.Entities.Cart", "Cart")
+                        .WithMany("Items")
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Fresh.Domain.Entities.ProductSize", "ProductSize")
+                        .WithMany()
+                        .HasForeignKey("ProductSizeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cart");
+
+                    b.Navigation("ProductSize");
+                });
+
             modelBuilder.Entity("Fresh.Domain.Entities.CollectionProduct", b =>
                 {
                     b.HasOne("Fresh.Domain.Entities.SeasonalCollection", "SeasonalCollection")
@@ -579,6 +655,11 @@ namespace Fresh.Infrastructure.EF.Migrations
             modelBuilder.Entity("Fresh.Domain.Entities.Brand", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Fresh.Domain.Entities.Cart", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("Fresh.Domain.Entities.Category", b =>
