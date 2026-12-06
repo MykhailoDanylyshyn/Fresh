@@ -2,6 +2,7 @@ using Fresh.Application.Interfaces;
 using Fresh.Infrastructure.EF;
 using Fresh.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Fresh.Infrastructure.Extensions;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,8 +22,18 @@ builder.Services.AddDbContext<FreshContext>(options =>
 // Реєстрація патерну Unit of Work.
 builder.Services.AddScoped<IUnitOfWork, EFUnitOfWork>();
 
+// Реєстрація сервісів.
+builder.Services.AddApplicationServices();
+
+// Реєстрація AutoMapper.
+builder.Services.AddFreshAutoMapper();
+
+
+
 
 var app = builder.Build();
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
