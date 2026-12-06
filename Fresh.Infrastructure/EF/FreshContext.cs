@@ -24,6 +24,8 @@ namespace Fresh.Infrastructure.EF
         public DbSet<Payment> Payments => Set<Payment>();
         public DbSet<SeasonalCollection> SeasonalCollections => Set<SeasonalCollection>();
         public DbSet<CollectionProduct> CollectionProducts => Set<CollectionProduct>();
+        public DbSet<Cart> Carts => Set<Cart>();
+        public DbSet<CartItem> CartItems => Set<CartItem>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -112,6 +114,24 @@ namespace Fresh.Infrastructure.EF
            .HasOne(cp => cp.SeasonalCollection)
             .WithMany(sc => sc.CollectionProducts)
             .HasForeignKey(cp => cp.CollectionId);
+
+            // Один користувач має одну корзину
+            modelBuilder.Entity<Cart>()
+                .HasOne(c => c.User)
+                .WithOne()
+                .HasForeignKey<Cart>(c => c.UserId);
+
+            // Одна корзина містить багато товарів
+            modelBuilder.Entity<Cart>()
+                .HasMany(c => c.Items)
+                .WithOne(ci => ci.Cart)
+                .HasForeignKey(ci => ci.CartId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Забороняємо дублювання товару одного розміру в кошику
+            modelBuilder.Entity<CartItem>()
+                .HasIndex(ci => new { ci.CartId, ci.ProductSizeId })
+                .IsUnique();
         }
 
     }
