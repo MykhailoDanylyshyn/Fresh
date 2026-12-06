@@ -2,6 +2,7 @@
 using Fresh.Domain.Entities;
 using Fresh.Infrastructure.EF;
 using Fresh.Application.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Fresh.Infrastructure.Repositories;
 
@@ -20,6 +21,9 @@ public class EFUnitOfWork(FreshContext db) : IUnitOfWork
     private IRepository<Payment>? _payments;
     private IRepository<SeasonalCollection>? _seasonalCollections;
     private IRepository<CollectionProduct>? _collectionProducts;
+    private IRepository<Cart>? _carts;
+    private IRepository<CartItem>? _cartItems;
+
 
     public IRepository<Brand> Brands =>
         _brands ??= new Repository<Brand>(db);
@@ -59,6 +63,28 @@ public class EFUnitOfWork(FreshContext db) : IUnitOfWork
 
     public IRepository<CollectionProduct> CollectionProducts =>
         _collectionProducts ??= new Repository<CollectionProduct>(db);
+
+    public IRepository<Cart> Carts =>
+    _carts ??= new Repository<Cart>(db);
+
+    public IRepository<CartItem> CartItems =>
+        _cartItems ??= new Repository<CartItem>(db);
+
+
+    public async Task<bool> BrandHasProducts(int brandId)
+    {
+        return await db.Products.AnyAsync(p => p.BrandId == brandId);
+    }
+
+    public async Task<bool> CategoryHasProducts(int categoryId)
+    {
+        return await db.Products.AnyAsync(p => p.CategoryId == categoryId);
+    }
+
+    public async Task<bool> CategoryHasSizeOptions(int categoryId)
+    {
+        return await db.SizeOptions.AnyAsync(s => s.CategoryId == categoryId);
+    }
 
     public async Task Save()
     {
