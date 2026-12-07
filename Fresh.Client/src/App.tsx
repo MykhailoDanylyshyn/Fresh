@@ -1,6 +1,13 @@
-import "./App.css";
+import Header from "./components/Header/Header";
 import AppRoutes from "./routes/AppRoutes";
 
-export default function App() {
-    return <AppRoutes />;
+function App() {
+    return (
+        <>
+            <Header cartCount={0} />
+            <AppRoutes />
+        </>
+    );
 }
+
+export default App;
