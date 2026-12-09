@@ -12,5 +12,6 @@ namespace Fresh.Application.DTOs
         [Display(Name = "Бренд")]
         public required string BrandName { get; set; }
         public string? ImageUrl { get; set; }
+        public string? VideoUrl { get; set; }
     }
 }
