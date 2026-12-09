@@ -12,6 +12,8 @@ namespace Fresh.Infrastructure.EF
         }
 
         public DbSet<Brand> Brands => Set<Brand>();
+        public DbSet<BrandCollection> BrandCollections { get; set; }
+        public DbSet<BrandCollectionBrand> BrandCollectionBrands { get; set; }
         public DbSet<Category> Categories => Set<Category>();
         public DbSet<Product> Products => Set<Product>();
         public DbSet<ColorProduct> Colors => Set<ColorProduct>();
@@ -132,6 +134,20 @@ namespace Fresh.Infrastructure.EF
             modelBuilder.Entity<CartItem>()
                 .HasIndex(ci => new { ci.CartId, ci.ProductSizeId })
                 .IsUnique();
+
+            // Зв'язок Brand і BrandCollection через проміжну таблицю
+            modelBuilder.Entity<BrandCollectionBrand>()
+                .HasKey(bcb => new { bcb.BrandId, bcb.BrandCollectionId });
+
+            modelBuilder.Entity<BrandCollectionBrand>()
+                .HasOne(bcb => bcb.Brand)
+                .WithMany(b => b.BrandCollections)
+                .HasForeignKey(bcb => bcb.BrandId);
+
+            modelBuilder.Entity<BrandCollectionBrand>()
+                .HasOne(bcb => bcb.BrandCollection)
+                .WithMany(bc => bc.Brands)
+                .HasForeignKey(bcb => bcb.BrandCollectionId);
         }
 
     }
