@@ -1,13 +1,18 @@
 ﻿using Fresh.Application.DTOs;
 using Fresh.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using System.IO;
 using ValidationException = Fresh.Application.Exceptions.ValidationException;
 
 namespace Fresh.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class BrandController(IService<BrandDTO> brandService) : ControllerBase
+    public class BrandController(
+    IService<BrandDTO> brandService,
+    IWebHostEnvironment environment) : ControllerBase
     {
         // GET: api/brands
         [HttpGet]
@@ -70,6 +75,84 @@ namespace Fresh.WebApi.Controllers
             {
                 return NotFound(new { message = ex.Message });
             }
+        }
+
+        // Завантаження зображення бренду
+        [HttpPost("upload-image")]
+        public async Task<IActionResult> UploadBrandImage(IFormFile? imageFile)
+        {
+            if (imageFile == null || imageFile.Length == 0)
+                return BadRequest("Фото не обрано");
+
+            // Перевірка розміру файлу (максимум 5 МБ)
+            if (imageFile.Length > 5 * 1024 * 1024)
+                return BadRequest("Розмір зображення не повинен перевищувати 5 МБ");
+
+            // Перевірка допустимого формату файлу
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+            var extension = Path.GetExtension(imageFile.FileName).ToLowerInvariant();
+
+            if (!allowedExtensions.Contains(extension))
+                return BadRequest("Недопустимий формат зображення");
+
+            // Створення папки для зображень брендів
+            var imageFolder = Path.Combine(
+            environment.WebRootPath, "uploads", "brands", "images");
+
+            Directory.CreateDirectory(imageFolder);
+
+            // Генерація унікального імені файлу
+            var fileName = $"{Guid.NewGuid()}{extension}";
+            var absolutePath = Path.Combine(imageFolder, fileName);
+            var relativePath = $"/uploads/brands/images/{fileName}";
+
+            // Збереження зображення на сервері
+            await using (var fileStream = new FileStream(
+                absolutePath, FileMode.Create))
+            {
+                await imageFile.CopyToAsync(fileStream);
+            }
+
+            return Ok(new { imageUrl = relativePath });
+        }
+
+        // Завантаження відео бренду
+        [HttpPost("upload-video")]
+        public async Task<IActionResult> UploadBrandVideo(IFormFile? videoFile)
+        {
+            if (videoFile == null || videoFile.Length == 0)
+                return BadRequest("Відео не обрано");
+
+            // Перевірка розміру файлу (максимум 100 МБ)
+            if (videoFile.Length > 100 * 1024 * 1024)
+                return BadRequest("Розмір відео не повинен перевищувати 100 МБ");
+
+            // Перевірка допустимого формату файлу
+            var allowedExtensions = new[] { ".mp4", ".webm" };
+            var extension = Path.GetExtension(videoFile.FileName).ToLowerInvariant();
+
+            if (!allowedExtensions.Contains(extension))
+                return BadRequest("Недопустимий формат відео");
+
+            // Створення папки для відео брендів
+            var videoFolder = Path.Combine(
+                environment.WebRootPath, "uploads", "brands", "videos");
+
+            Directory.CreateDirectory(videoFolder);
+
+            // Генерація унікального імені файлу
+            var fileName = $"{Guid.NewGuid()}{extension}";
+            var absolutePath = Path.Combine(videoFolder, fileName);
+            var relativePath = $"/uploads/brands/videos/{fileName}";
+
+            // Збереження відео на сервері
+            await using (var fileStream = new FileStream(
+                absolutePath, FileMode.Create))
+            {
+                await videoFile.CopyToAsync(fileStream);
+            }
+
+            return Ok(new { videoUrl = relativePath });
         }
     }
 }
