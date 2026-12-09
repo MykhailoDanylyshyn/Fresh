@@ -37,6 +37,9 @@ namespace Fresh.Infrastructure.EF.Migrations
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("VideoUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("BrandId");
 
                     b.ToTable("Brands");
