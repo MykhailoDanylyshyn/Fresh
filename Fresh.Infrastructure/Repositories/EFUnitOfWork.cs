@@ -86,6 +86,14 @@ public class EFUnitOfWork(FreshContext db) : IUnitOfWork
         return await db.SizeOptions.AnyAsync(s => s.CategoryId == categoryId);
     }
 
+
+    public async Task<bool> BrandBelongsToCollections(int brandId)
+    {
+        return await db.BrandCollectionBrands
+            .AnyAsync(bcb => bcb.BrandId == brandId);
+    }
+
+
     public async Task Save()
     {
         await db.SaveChangesAsync();

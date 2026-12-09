@@ -24,7 +24,9 @@ public class BrandService(IUnitOfWork database, IMapper mapper)
         var brand = new Brand
         {
             BrandId = brandDto.BrandId,
-            BrandName = brandDto.BrandName
+            BrandName = brandDto.BrandName,
+            ImageUrl = brandDto.ImageUrl,
+            VideoUrl = brandDto.VideoUrl
         };
 
         database.Brands.Update(brand);
@@ -42,6 +44,10 @@ public class BrandService(IUnitOfWork database, IMapper mapper)
         if (brand.Products.Any())
             throw new InvalidOperationException(
                 "Неможливо видалити бренд, оскільки до нього прив'язані товари.");
+
+        if (brand.BrandCollections.Any())
+            throw new InvalidOperationException(
+                "Неможливо видалити бренд, оскільки він входить до колекцій.");
 
         await database.Brands.Delete(id);
         await database.Save();

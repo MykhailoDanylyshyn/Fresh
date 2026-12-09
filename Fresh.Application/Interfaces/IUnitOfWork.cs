@@ -25,6 +25,8 @@ public interface IUnitOfWork
 
     Task<bool> CategoryHasSizeOptions(int categoryId);
 
+    Task<bool> BrandBelongsToCollections(int brandId);
+
 
     Task Save();
 }
