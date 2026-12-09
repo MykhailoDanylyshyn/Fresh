@@ -32,6 +32,17 @@ export function clearAuthSession(): void {
   localStorage.removeItem(USER_STORAGE_KEY);
 }
 
+// Читает сохранённые данные пользователя из localStorage
+export function getAuthUser(): { userId: number; email: string; login: string; role: string } | null {
+  const raw = localStorage.getItem('fresh_auth_user');
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Обёртка над fetch: автоматически подставляет Content-Type,
  * заголовок Authorization: Bearer <token> и парсит ошибки формата { message } от API.

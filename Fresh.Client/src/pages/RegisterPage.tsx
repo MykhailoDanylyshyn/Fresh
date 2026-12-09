@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../api/authApi';
 import { saveAuthSession } from '../api/httpClient';
 import type { RegisterRequest } from '../types/auth';
@@ -6,16 +7,14 @@ import './AuthPages.css';
 
 type FormErrors = Partial<Record<keyof RegisterRequest | 'confirmPassword', string>>;
 
-interface RegisterPageProps {
-  // Вызывается после успешной регистрации и сохранения токена (например, для редиректа на главную)
-  onSuccess?: () => void;
-}
-
 /**
  * Страница регистрации: валидирует обязательные поля и опциональный адрес,
- * отправляет данные на POST /api/auth/register, сохраняет JWT-токен и вызывает onSuccess.
+ * отправляет данные на POST /api/auth/register, сохраняет JWT-токен
+ * и перенаправляет пользователя на главную страницу.
  */
-export function RegisterPage({ onSuccess }: RegisterPageProps) {
+export function RegisterPage() {
+  const navigate = useNavigate();
+
   // Состояние всех полей формы регистрации
   const [form, setForm] = useState<RegisterRequest & { confirmPassword: string }>({
     firstName: '',
@@ -88,7 +87,7 @@ export function RegisterPage({ onSuccess }: RegisterPageProps) {
     return Object.keys(errors).length === 0;
   };
 
-  // Обрабатывает отправку формы: валидирует, регистрирует пользователя, сохраняет токен и вызывает onSuccess
+  // Обрабатывает отправку формы: валидирует, регистрирует пользователя, сохраняет токен и редиректит
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setApiError(null);
@@ -103,9 +102,9 @@ export function RegisterPage({ onSuccess }: RegisterPageProps) {
         apartment: payload.apartment?.trim() || null,
       });
 
-      // Сохраняет полученный токен и уведомляет родительский компонент об успешной регистрации
+      // Сохраняет полученный токен и переводит пользователя на главную страницу
       saveAuthSession(response);
-      onSuccess?.();
+        navigate('/account', { replace: true });
     } catch (err: unknown) {
       setApiError(err instanceof Error ? err.message : 'Не удалось завершить регистрацию');
     } finally {
@@ -273,6 +272,10 @@ export function RegisterPage({ onSuccess }: RegisterPageProps) {
           <button type="submit" className="auth-submit" disabled={submitting}>
             {submitting ? 'Регистрация...' : 'Создать аккаунт'}
           </button>
+
+          <p className="auth-card__footer">
+            Уже есть аккаунт? <Link to="/login">Войти</Link>
+          </p>
         </form>
       </div>
     </section>

@@ -1,19 +1,23 @@
+import { useNavigate } from 'react-router-dom';
 import { clearAuthSession } from '../api/httpClient';
 
 interface LogoutButtonProps {
-  // Вызывается после очистки токена из хранилища
+  // Дополнительный колбэк, если родительскому компоненту нужно обновить состояние
   onLogout?: () => void;
 }
 
 /**
  * Кнопка выхода из аккаунта: удаляет JWT-токен из localStorage
- * и уведомляет родительский компонент о выходе.
+ * и перенаправляет пользователя на страницу входа (/login).
  */
 export function LogoutButton({ onLogout }: LogoutButtonProps) {
-  // Очищает сессию и вызывает колбэк выхода
+  const navigate = useNavigate();
+
+  // Очищает сессию и перенаправляет на страницу входа
   const handleLogout = () => {
     clearAuthSession();
     onLogout?.();
+    navigate('/login', { replace: true });
   };
 
   return (

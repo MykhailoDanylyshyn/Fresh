@@ -1,18 +1,17 @@
 import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { loginUser } from '../api/authApi';
 import { saveAuthSession } from '../api/httpClient';
 import './AuthPages.css';
 
-interface LoginPageProps {
-  // Вызывается после успешного входа и сохранения токена
-  onSuccess?: () => void;
-}
-
 /**
  * Страница входа: проверяет заполнение логина/email и пароля,
- * отправляет POST /api/auth/login, выводит ошибки API (401) и сохраняет токен.
+ * отправляет POST /api/auth/login, выводит ошибки API (401),
+ * сохраняет токен и перенаправляет на главную страницу.
  */
-export function LoginPage({ onSuccess }: LoginPageProps) {
+export function LoginPage() {
+  const navigate = useNavigate();
+
   // Поля формы входа
   const [emailOrUserName, setEmailOrUserName] = useState('');
   const [password, setPassword] = useState('');
@@ -37,7 +36,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
     return Object.keys(errors).length === 0;
   };
 
-  // Отправляет учётные данные на сервер, сохраняет токен и вызывает onSuccess
+  // Отправляет учётные данные на сервер, сохраняет токен и переходит на главную
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setApiError(null);
@@ -48,7 +47,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
     try {
       const response = await loginUser({ emailOrUserName, password });
       saveAuthSession(response);
-      onSuccess?.();
+      navigate('/account', { replace: true });
     } catch (err: unknown) {
       setApiError(err instanceof Error ? err.message : 'Ошибка авторизации');
     } finally {
@@ -102,6 +101,10 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
           <button type="submit" className="auth-submit" disabled={submitting}>
             {submitting ? 'Вход...' : 'Войти'}
           </button>
+
+          <p className="auth-card__footer">
+            Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
+          </p>
         </form>
       </div>
     </section>
