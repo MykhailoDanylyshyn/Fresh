@@ -19,7 +19,7 @@ public class FreshContextFactory : IDesignTimeDbContextFactory<FreshContext>
             config.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string not found.");
 
-        optionsBuilder.UseSqlServer(connectionString);
+        optionsBuilder.UseSqlite(connectionString);
 
         return new FreshContext(optionsBuilder.Options);
     }

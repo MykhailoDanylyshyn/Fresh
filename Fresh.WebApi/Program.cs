@@ -1,4 +1,5 @@
 using Fresh.Application.Interfaces;
+using Fresh.Application.UseCases;
 using Fresh.Infrastructure.EF;
 using Fresh.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -14,12 +15,24 @@ builder.Services.AddOpenApi();
 
 // Налаштування підключення до бази даних.
 builder.Services.AddDbContext<FreshContext>(options =>
-    options.UseSqlServer(
+    options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddScoped<IProductReadRepository, ProductReadRepository>();
+builder.Services.AddScoped<GetProductByIdUseCase>();
 
 // Реєстрація патерну Unit of Work.
 builder.Services.AddScoped<IUnitOfWork, EFUnitOfWork>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowClient", policy =>
+        policy.WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
+
+// После app.Build():
 
 
 var app = builder.Build();
@@ -29,6 +42,9 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+
+app.UseCors("AllowClient");
 
 app.UseHttpsRedirection();
 

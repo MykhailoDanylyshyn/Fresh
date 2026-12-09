@@ -1,6 +1,6 @@
 import "./App.css";
-import AppRoutes from "./routes/AppRoutes";
+import { ProductPage } from "./pages/ProductPage";
 
 export default function App() {
-    return <AppRoutes />;
+  return <ProductPage productId={1} apiBaseUrl="http://localhost:5082" />;
 }

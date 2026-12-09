@@ -1,6 +1,8 @@
+using Fresh.Application.DTOs;
+
 namespace Fresh.Application.Interfaces;
 
-public class iProductReadRepository
+public interface IProductReadRepository
 {
-    
+    Task<ProductDetailsDto?> GetDetailsByIdAsync(int productId, CancellationToken cancellationToken = default);
 }

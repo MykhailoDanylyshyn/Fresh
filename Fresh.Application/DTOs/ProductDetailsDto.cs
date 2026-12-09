@@ -1,4 +1,4 @@
-namespace Fresh.Application.Products.GetProductById;
+namespace Fresh.Application.DTOs;
 
 public sealed record ProductDetailsDto(
     int ProductId,
@@ -7,11 +7,11 @@ public sealed record ProductDetailsDto(
     string? Description,
     decimal Price,
     int BrandId,
-    string? BrandName,
+    string BrandName,
     int CategoryId,
     string? CategoryName,
     int ColorId,
-    string? ColorName,
+    string ColorName,
     bool IsInStock,
     IReadOnlyList<ProductImageDto> Images,
     IReadOnlyList<ProductSizeDto> Sizes);
@@ -23,7 +23,7 @@ public sealed record ProductImageDto(
 public sealed record ProductSizeDto(
     int ProductSizeId,
     int SizeId,
-    string? SizeName,
+    string SizeName,
     int StockQuantity)
 {
     public bool IsAvailable => StockQuantity > 0;
