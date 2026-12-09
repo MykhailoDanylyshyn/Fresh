@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Errors.Generic.Title" xml:space="preserve"><value>Ошибка запроса</value></data>
+  <data name="Errors.Generic.Detail" xml:space="preserve"><value>Не удалось выполнить запрос.</value></data>
+  <data name="Errors.400.Title" xml:space="preserve"><value>Некорректный запрос</value></data>
+  <data name="Errors.400.Detail" xml:space="preserve"><value>Проверьте данные запроса и попробуйте ещё раз.</value></data>
+  <data name="Errors.401.Title" xml:space="preserve"><value>Требуется авторизация</value></data>
+  <data name="Errors.401.Detail" xml:space="preserve"><value>Войдите, чтобы получить доступ к этому ресурсу.</value></data>
+  <data name="Errors.403.Title" xml:space="preserve"><value>Доступ запрещён</value></data>
+  <data name="Errors.403.Detail" xml:space="preserve"><value>У вас нет разрешения выполнить это действие.</value></data>
+  <data name="Errors.404.Title" xml:space="preserve"><value>Ресурс не найден</value></data>
+  <data name="Errors.404.Detail" xml:space="preserve"><value>Запрошенный ресурс не существует.</value></data>
+  <data name="Errors.405.Title" xml:space="preserve"><value>Метод не поддерживается</value></data>
+  <data name="Errors.405.Detail" xml:space="preserve"><value>Этот HTTP-метод не поддерживается для запрошенного ресурса.</value></data>
+  <data name="Errors.409.Title" xml:space="preserve"><value>Конфликт данных</value></data>
+  <data name="Errors.409.Detail" xml:space="preserve"><value>Запрос конфликтует с текущим состоянием ресурса.</value></data>
+  <data name="Errors.415.Title" xml:space="preserve"><value>Неподдерживаемый формат</value></data>
+  <data name="Errors.415.Detail" xml:space="preserve"><value>Формат переданных данных не поддерживается.</value></data>
+  <data name="Errors.422.Title" xml:space="preserve"><value>Ошибка проверки данных</value></data>
+  <data name="Errors.422.Detail" xml:space="preserve"><value>Проверьте правильность переданных данных.</value></data>
+  <data name="Errors.429.Title" xml:space="preserve"><value>Слишком много запросов</value></data>
+  <data name="Errors.429.Detail" xml:space="preserve"><value>Подождите перед следующей попыткой.</value></data>
+  <data name="Errors.500.Title" xml:space="preserve"><value>Внутренняя ошибка сервера</value></data>
+  <data name="Errors.500.Detail" xml:space="preserve"><value>При обработке запроса произошла ошибка.</value></data>
+  <data name="Errors.503.Title" xml:space="preserve"><value>Сервис временно недоступен</value></data>
+  <data name="Errors.503.Detail" xml:space="preserve"><value>Попробуйте выполнить запрос позже.</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>Поле «{0}» обязательно.</value></data>
+  <data name="The field {0} must be a string or array type with a maximum length of '{1}'." xml:space="preserve"><value>Поле «{0}» должно содержать не более {1} символов.</value></data>
+  <data name="The field {0} must be a string or array type with a minimum length of '{1}'." xml:space="preserve"><value>Поле «{0}» должно содержать не менее {1} символов.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>Значение поля «{0}» должно быть от {1} до {2}.</value></data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve"><value>Поле «{0}» должно содержать корректный адрес электронной почты.</value></data>
+</root>

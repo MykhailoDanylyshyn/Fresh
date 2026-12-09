@@ -1,3 +1,5 @@
+import Header from "./components/Header/Header";
+import AppRoutes from "./routes/AppRoutes";
 import { useState } from 'react';
 import { getAuthToken } from './api/httpClient';
 import { LogoutButton } from './components/LogoutButton';
@@ -6,6 +8,13 @@ import { ProductPage } from './pages/ProductPage';
 import { RegisterPage } from './pages/RegisterPage';
 import './App.css';
 
+function App() {
+    return (
+        <>
+            <Header cartCount={0} />
+            <AppRoutes />
+        </>
+    );
 type Screen = 'product' | 'register' | 'login';
 
 /**
@@ -58,3 +67,5 @@ export default function App() {
     </div>
   );
 }
+
+export default App;

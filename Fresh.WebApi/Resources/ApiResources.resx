@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Errors.Generic.Title" xml:space="preserve"><value>Помилка запиту</value></data>
+  <data name="Errors.Generic.Detail" xml:space="preserve"><value>Не вдалося виконати запит.</value></data>
+  <data name="Errors.400.Title" xml:space="preserve"><value>Некоректний запит</value></data>
+  <data name="Errors.400.Detail" xml:space="preserve"><value>Перевірте дані запиту та спробуйте ще раз.</value></data>
+  <data name="Errors.401.Title" xml:space="preserve"><value>Потрібна авторизація</value></data>
+  <data name="Errors.401.Detail" xml:space="preserve"><value>Для доступу до цього ресурсу потрібно увійти.</value></data>
+  <data name="Errors.403.Title" xml:space="preserve"><value>Доступ заборонено</value></data>
+  <data name="Errors.403.Detail" xml:space="preserve"><value>У вас немає дозволу на виконання цієї дії.</value></data>
+  <data name="Errors.404.Title" xml:space="preserve"><value>Ресурс не знайдено</value></data>
+  <data name="Errors.404.Detail" xml:space="preserve"><value>Запитаний ресурс не існує.</value></data>
+  <data name="Errors.405.Title" xml:space="preserve"><value>Метод не підтримується</value></data>
+  <data name="Errors.405.Detail" xml:space="preserve"><value>Цей HTTP-метод не підтримується для запитаного ресурсу.</value></data>
+  <data name="Errors.409.Title" xml:space="preserve"><value>Конфлікт даних</value></data>
+  <data name="Errors.409.Detail" xml:space="preserve"><value>Запит конфліктує з поточним станом ресурсу.</value></data>
+  <data name="Errors.415.Title" xml:space="preserve"><value>Непідтримуваний формат</value></data>
+  <data name="Errors.415.Detail" xml:space="preserve"><value>Формат переданих даних не підтримується.</value></data>
+  <data name="Errors.422.Title" xml:space="preserve"><value>Помилка перевірки даних</value></data>
+  <data name="Errors.422.Detail" xml:space="preserve"><value>Перевірте правильність переданих даних.</value></data>
+  <data name="Errors.429.Title" xml:space="preserve"><value>Забагато запитів</value></data>
+  <data name="Errors.429.Detail" xml:space="preserve"><value>Зачекайте перед наступною спробою.</value></data>
+  <data name="Errors.500.Title" xml:space="preserve"><value>Внутрішня помилка сервера</value></data>
+  <data name="Errors.500.Detail" xml:space="preserve"><value>Під час обробки запиту сталася помилка.</value></data>
+  <data name="Errors.503.Title" xml:space="preserve"><value>Сервіс тимчасово недоступний</value></data>
+  <data name="Errors.503.Detail" xml:space="preserve"><value>Спробуйте виконати запит пізніше.</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>Поле «{0}» обов’язкове.</value></data>
+  <data name="The field {0} must be a string or array type with a maximum length of '{1}'." xml:space="preserve"><value>Поле «{0}» має містити не більше ніж {1} символів.</value></data>
+  <data name="The field {0} must be a string or array type with a minimum length of '{1}'." xml:space="preserve"><value>Поле «{0}» має містити щонайменше {1} символів.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>Значення поля «{0}» має бути від {1} до {2}.</value></data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve"><value>Поле «{0}» має містити коректну адресу електронної пошти.</value></data>
+</root>
