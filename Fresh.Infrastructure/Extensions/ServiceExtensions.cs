@@ -12,6 +12,7 @@ namespace Fresh.Infrastructure.Extensions
             services.AddScoped<IService<BrandDTO>, BrandService>();
             services.AddScoped<IService<CategoryDTO>, CategoryService>();
             services.AddScoped<ICartService, CartService>();
+            services.AddScoped<IBrandCollectionService, BrandCollectionService>();
         }
     }
 }

@@ -23,4 +23,9 @@
     <ProjectReference Include="..\Fresh.Infrastructure\Fresh.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\uploads\brands\images\" />
+    <Folder Include="wwwroot\uploads\brands\videos\" />
+  </ItemGroup>
+
 </Project>

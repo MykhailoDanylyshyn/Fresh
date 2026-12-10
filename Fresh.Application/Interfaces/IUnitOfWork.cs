@@ -5,6 +5,8 @@ namespace Fresh.Application.Interfaces;
 public interface IUnitOfWork
 {
     IRepository<Brand> Brands { get; }
+    IBrandCollectionRepository BrandCollections { get; }
+    IRepository<BrandCollectionBrand> BrandCollectionBrands { get; }
     IRepository<Category> Categories { get; }
     IRepository<Product> Products { get; }
     IRepository<ColorProduct> ColorProduct { get; }
@@ -26,6 +28,7 @@ public interface IUnitOfWork
     Task<bool> CategoryHasSizeOptions(int categoryId);
 
     Task<bool> BrandBelongsToCollections(int brandId);
+    Task<bool> BrandIsInCollection(int collectionId, int brandId);
 
 
     Task Save();

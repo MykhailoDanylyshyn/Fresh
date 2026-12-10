@@ -23,10 +23,18 @@ public class EFUnitOfWork(FreshContext db) : IUnitOfWork
     private IRepository<CollectionProduct>? _collectionProducts;
     private IRepository<Cart>? _carts;
     private IRepository<CartItem>? _cartItems;
+    private IBrandCollectionRepository? _brandCollections;
+    private IRepository<BrandCollectionBrand>? _brandCollectionBrands;
 
 
     public IRepository<Brand> Brands =>
         _brands ??= new Repository<Brand>(db);
+
+    public IBrandCollectionRepository BrandCollections =>
+    _brandCollections ??= new BrandCollectionRepository(db);
+
+    public IRepository<BrandCollectionBrand> BrandCollectionBrands =>
+        _brandCollectionBrands ??= new Repository<BrandCollectionBrand>(db);
 
     public IRepository<Category> Categories =>
         _categories ??= new Repository<Category>(db);
@@ -93,6 +101,13 @@ public class EFUnitOfWork(FreshContext db) : IUnitOfWork
             .AnyAsync(bcb => bcb.BrandId == brandId);
     }
 
+    // Перевірка наявності бренду в колекції
+    public async Task<bool> BrandIsInCollection(int collectionId, int brandId)
+    {
+        return await db.BrandCollectionBrands.AnyAsync(bcb =>
+            bcb.BrandCollectionId == collectionId &&
+            bcb.BrandId == brandId);
+    }
 
     public async Task Save()
     {

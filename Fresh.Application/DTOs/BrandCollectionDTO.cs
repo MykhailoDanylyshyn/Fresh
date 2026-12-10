@@ -6,7 +6,9 @@ namespace Fresh.Application.DTOs
     {
         public int BrandCollectionId { get; set; }
 
-        [Required(ErrorMessage = "Будь ласка, введіть назву колекції")]
+        [Required(ErrorMessage = "Будь ласка, введіть назву колекції.")]
+        [StringLength(100, MinimumLength = 2,
+            ErrorMessage = "Назва колекції повинна містити від 2 до 100 символів.")]
         [Display(Name = "Назва колекції")]
         public required string CollectionName { get; set; }
 
