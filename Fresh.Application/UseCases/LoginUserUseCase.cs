@@ -19,7 +19,8 @@ public sealed class LoginUserUseCase
         _passwordHasher = passwordHasher;
         _tokenGenerator = tokenGenerator;
     }
-
+    
+    // Авторизує користувача по Email чи логіну, перевіряє пароль та вертає JWT-токен
     public async Task<AuthResponse> ExecuteAsync(LoginRequest request, CancellationToken ct = default)
     {
         var identifier = request.EmailOrUserName.Trim();

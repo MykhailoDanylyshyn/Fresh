@@ -6,10 +6,11 @@ namespace Fresh.Infrastructure.Authentication;
 
 public sealed class Pbkdf2PasswordHasher : IPasswordHasher
 {
-    private const int SaltSize = 16;       // 128 бит
-    private const int KeySize = 32;        // 256 бит
+    private const int SaltSize = 16;      
+    private const int KeySize = 32;       
     private const int Iterations = 100_000;
-
+    
+    //Генерує випадково сіль та хушеє пароль через PBKDF2-HMAC-SHA256
     public (string Hash, string Salt) HashPassword(string password)
     {
         byte[] saltBytes = RandomNumberGenerator.GetBytes(SaltSize);
@@ -22,7 +23,8 @@ public sealed class Pbkdf2PasswordHasher : IPasswordHasher
 
         return (Convert.ToBase64String(hashBytes), Convert.ToBase64String(saltBytes));
     }
-
+    
+    //Перевіряє введений пароль з забереженим сілью та хешуванням
     public bool VerifyPassword(string password, string? hash, string? salt)
     {
         if (string.IsNullOrWhiteSpace(hash) || string.IsNullOrWhiteSpace(salt))
