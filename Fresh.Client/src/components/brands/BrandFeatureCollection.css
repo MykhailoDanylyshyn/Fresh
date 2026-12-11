@@ -1,0 +1,118 @@
+/* ---------- Колекція «Кращий вибір» ---------- */
+
+.brand-feature-collection {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Заголовок зліва */
+
+.brand-feature-collection > h2.brand-feature-collection__title {
+    display: block;
+    width: 100%;
+    margin: 0 0 25px;
+
+    text-align: left !important;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Сітка великих карток */
+
+.brand-feature-collection__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+/* Картка */
+
+.brand-feature-collection .brand-card--large {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    text-align: center;
+}
+
+/* Контейнер фотографії */
+
+.brand-feature-collection .brand-card--large .brand-card-image--large {
+    display: block;
+    box-sizing: border-box;
+
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+
+    padding: 0;
+    margin: 0;
+
+    overflow: hidden;
+    background: transparent;
+}
+
+/* Фотографія на всю площу */
+
+.brand-feature-collection .brand-card--large .brand-card-image--large img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* Назва бренду */
+
+.brand-feature-collection .brand-card--large .brand-card-name {
+    margin: 12px 0 0;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+
+/* ---------- Адаптивність ---------- */
+
+@media (max-width: 900px) {
+    .brand-feature-collection__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .brand-feature-collection .brand-card--large .brand-card-image--large {
+        height: 280px !important;
+    }
+}
+
+@media (max-width: 550px) {
+    .brand-feature-collection > h2.brand-feature-collection__title {
+        font-size: 20px;
+        margin-bottom: 18px;
+    }
+
+    .brand-feature-collection__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .brand-feature-collection .brand-card--large .brand-card-image--large {
+        height: 320px !important;
+    }
+}

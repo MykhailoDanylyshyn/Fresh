@@ -1,0 +1,168 @@
+/* ---------- Кругла колекція брендів ---------- */
+
+.brand-circle-carousel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Заголовок колекції */
+
+.brand-circle-carousel__title {
+    margin: 0 0 20px;
+    text-align: left;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ---------- Автоматична сітка брендів ---------- */
+
+.brand-circle-carousel__track {
+    display: grid;
+
+    /* Кількість колонок та розмір карток визначаються автоматично */
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+
+    align-items: start;
+    justify-items: center;
+    gap: 18px 12px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    overflow: visible;
+}
+
+/* ---------- Круглі картки ---------- */
+
+.brand-circle-carousel .brand-card--circle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 125px;
+
+    box-sizing: border-box;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Контейнер фотографії */
+
+.brand-circle-carousel .brand-card--circle .brand-card-image--circle {
+    display: block;
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 125px;
+    height: auto;
+    min-height: 0;
+
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+    margin: 0 auto;
+
+    flex: none;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: transparent;
+}
+
+/* Фотографія всередині кола */
+
+.brand-circle-carousel .brand-card--circle .brand-card-image--circle img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+}
+
+/* Назва бренду */
+
+.brand-circle-carousel .brand-card--circle .brand-card-name {
+    width: 100%;
+
+    margin: 10px 0 0;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Картка «Всі бренди» ---------- */
+
+.brand-circle-carousel__all-brands {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: #111;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.brand-circle-carousel__all-brands:hover img {
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+/* ---------- Адаптивність ---------- */
+
+@media (max-width: 768px) {
+    .brand-circle-carousel__title {
+        font-size: 21px;
+        margin-bottom: 16px;
+    }
+
+    .brand-circle-carousel__track {
+        grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+        gap: 16px 10px;
+    }
+
+    .brand-circle-carousel .brand-card--circle {
+        max-width: 105px;
+    }
+
+    .brand-circle-carousel .brand-card--circle .brand-card-image--circle {
+        max-width: 105px;
+    }
+
+    .brand-circle-carousel .brand-card--circle .brand-card-name {
+        margin-top: 8px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 450px) {
+    .brand-circle-carousel__track {
+        grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+        gap: 14px 8px;
+    }
+
+    .brand-circle-carousel .brand-card--circle {
+        max-width: 90px;
+    }
+
+    .brand-circle-carousel .brand-card--circle .brand-card-image--circle {
+        max-width: 90px;
+    }
+}
