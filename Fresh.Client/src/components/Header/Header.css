@@ -379,6 +379,13 @@
     color: var(--header-sale);
 }
 
+
+.mainnav {
+    position: relative;
+    height: 62px;
+    border-top: 1px solid #eee;
+}
+
 /* ---------- адаптив ---------- */
 @media (max-width: 1500px) {
     .mainnav ul {
