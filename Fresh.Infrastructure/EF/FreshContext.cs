@@ -148,6 +148,14 @@ namespace Fresh.Infrastructure.EF
                 .HasOne(bcb => bcb.BrandCollection)
                 .WithMany(bc => bc.Brands)
                 .HasForeignKey(bcb => bcb.BrandCollectionId);
+
+            modelBuilder.Entity<BrandCollection>()
+                .Property(bc => bc.ShowInNavigation)
+                .HasDefaultValue(false);
+
+            modelBuilder.Entity<BrandCollection>()
+                .Property(bc => bc.ShowOnBrandsPage)
+                .HasDefaultValue(true);
         }
 
     }
