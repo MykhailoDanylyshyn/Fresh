@@ -7,6 +7,7 @@ using Fresh.Infrastructure.EF;
 using Fresh.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Fresh.Infrastructure.Extensions;
 
 using System.Globalization;
 using Fresh.WebApi;
@@ -18,7 +19,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 // Реєстрація контролерів та OpenAPI
-builder.Services.AddControllers();
+
 builder.Services.AddLocalization();
 builder.Services.AddControllers()
     .AddDataAnnotationsLocalization(options =>
@@ -46,6 +47,15 @@ builder.Services.AddScoped<LoginUserUseCase>();
 
 // Реєстрація патерну Unit of Work
 builder.Services.AddScoped<IUnitOfWork, EFUnitOfWork>();
+
+// Реєстрація сервісів
+builder.Services.AddApplicationServices();
+
+// Реєстрація AutoMapper
+builder.Services.AddFreshAutoMapper();
+
+// Реєстрація авторизації
+builder.Services.AddAuthorization();
 
 // Зчитування дозволених origins клієнта та адмінки з appsettings.json
 var allowedOrigins = builder.Configuration
@@ -91,6 +101,8 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 var app = builder.Build();
 
 app.UseRequestLocalization();
+
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -102,6 +114,8 @@ if (app.Environment.IsDevelopment())
 
 // Підключення CORS до основного конвеєра запитів
 app.UseCors("AllowClient");
+
+app.UseStaticFiles();
 
 app.UseHttpsRedirection();
 app.UseAuthorization();

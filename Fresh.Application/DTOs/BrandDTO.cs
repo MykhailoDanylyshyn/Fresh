@@ -17,5 +17,7 @@ namespace Fresh.Application.DTOs
 
         [Url(ErrorMessage = "Введіть коректне посилання на відео.")]
         public string? VideoUrl { get; set; }
+
+
     }
 }

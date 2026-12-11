@@ -12,6 +12,10 @@ namespace Fresh.Application.DTOs
         [Display(Name = "Назва колекції")]
         public required string CollectionName { get; set; }
 
+        public bool ShowInNavigation { get; set; }
+
+        public bool ShowOnBrandsPage { get; set; }
+
         public ICollection<BrandDTO> Brands { get; set; } = [];
     }
 }
