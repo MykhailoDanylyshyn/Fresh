@@ -22,6 +22,7 @@ public sealed class RegisterUserUseCase
         _tokenGenerator = tokenGenerator;
     }
 
+    // Регеструє нового користувача: перевіряє уникальність, хешує пароль, зберігає в БД та видає токен
     public async Task<AuthResponse> ExecuteAsync(RegisterRequest request, CancellationToken ct = default)
     {
         var normalizedEmail = request.Email.Trim().ToLowerInvariant();
