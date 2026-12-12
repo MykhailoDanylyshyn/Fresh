@@ -24,21 +24,24 @@ public class ProductController(
         // Перевірка пагінації
         if (page < 1)
         {
+            return BadRequest("Номер сторінки повинен бути більшим за 0.");
         }
 
         if (pageSize < 1 || pageSize > 100)
         {
+            return BadRequest("Розмір сторінки повинен бути від 1 до 100.");
         }
 
-        // Перевірка ціни
         if (minPrice < 0 || maxPrice < 0)
         {
+            return BadRequest("Ціна не може бути від'ємною.");
         }
 
         if (minPrice.HasValue &&
             maxPrice.HasValue &&
             minPrice.Value > maxPrice.Value)
         {
+            return BadRequest("Мінімальна ціна не може перевищувати максимальну.");
         }
 
         // Отримання товарів

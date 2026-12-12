@@ -20,32 +20,48 @@ public class ProductCatalogService(FreshContext context)
         int page,
         int pageSize)
     {
+        // Базовий запит до товарів.
         IQueryable<Fresh.Domain.Entities.Product> query =
             context.Products.AsNoTracking();
 
+        // Фільтрація за категорією.
         if (categoryId.HasValue)
         {
+            query = query.Where(p => p.CategoryId == categoryId.Value);
         }
 
+        // Фільтрація за брендом.
         if (brandId.HasValue)
         {
+            query = query.Where(p => p.BrandId == brandId.Value);
         }
 
+        // Фільтрація за кольором.
+        if (colorId.HasValue)
         {
+            query = query.Where(p => p.ColorId == colorId.Value);
         }
 
+        // Фільтрація за розміром.
+        if (sizeId.HasValue)
         {
             query = query.Where(p =>
+                p.ProductSizes.Any(ps => ps.SizeId == sizeId.Value));
         }
 
+        // Мінімальна ціна.
         if (minPrice.HasValue)
         {
+            query = query.Where(p => p.Price >= minPrice.Value);
         }
 
+        // Максимальна ціна.
         if (maxPrice.HasValue)
         {
+            query = query.Where(p => p.Price <= maxPrice.Value);
         }
 
+        // Пошук за назвою товару.
         if (!string.IsNullOrWhiteSpace(search))
         {
             string searchTerm = search.Trim();
@@ -54,16 +70,27 @@ public class ProductCatalogService(FreshContext context)
                 p.ProductName.Contains(searchTerm));
         }
 
+        // Загальна кількість товарів після фільтрації.
         int totalCount = await query.CountAsync();
 
+        // Сортування.
+        query = sortBy?.ToLowerInvariant() switch
         {
+            "priceasc" => query.OrderBy(p => p.Price),
 
+            "pricedesc" => query.OrderByDescending(p => p.Price),
 
+            "nameasc" => query.OrderBy(p => p.ProductName),
 
+            "namedesc" => query.OrderByDescending(p => p.ProductName),
 
+            "newest" or null or "" =>
+                query.OrderByDescending(p => p.CreatedAt),
 
+            _ => query.OrderByDescending(p => p.CreatedAt)
         };
 
+        // Пагінація та формування DTO.
         var products = await query
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
@@ -74,6 +101,7 @@ public class ProductCatalogService(FreshContext context)
                 ProductCode = p.ProductCode,
                 Description = p.Description,
                 Price = p.Price,
+                CreatedAt = p.CreatedAt,
 
                 BrandName = p.Brand != null
                     ? p.Brand.BrandName
@@ -90,6 +118,7 @@ public class ProductCatalogService(FreshContext context)
                 MainImageUrl = p.ProductImages
                     .OrderBy(image => image.ProductImageId)
                     .Select(image => image.ProductImageURL)
+                    .FirstOrDefault()
             })
             .ToListAsync();
 
