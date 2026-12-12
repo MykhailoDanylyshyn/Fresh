@@ -1,0 +1,15 @@
+﻿namespace Fresh.Application.DTOs;
+
+public class ProductCatalogResultDTO
+{
+    public IEnumerable<ProductDTO> Products { get; set; }
+        = Enumerable.Empty<ProductDTO>();
+
+    public int Page { get; set; }
+
+    public int PageSize { get; set; }
+
+    public int TotalCount { get; set; }
+
+    public int TotalPages =>
+}

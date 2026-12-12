@@ -43,8 +43,8 @@ namespace Fresh.Infrastructure.EF
 
             // Забороняємо повторення однакових розмірів для одного товару
             modelBuilder.Entity<ProductSize>()
-                .HasIndex(ps => new { ps.ProductId, ps.SizeId })
-                .IsUnique();
+    .HasIndex(ps => new { ps.ProductId, ps.SizeOptionId })
+    .IsUnique();
 
             // Забороняємо дублювання товарів в одній колекції
             modelBuilder.Entity<CollectionProduct>()

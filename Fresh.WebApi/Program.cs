@@ -1,36 +1,56 @@
+
 using System.Globalization;
 using Fresh.WebApi;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
-
 using Fresh.Application.Interfaces;
 using Fresh.Infrastructure.EF;
 using Fresh.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Fresh.Infrastructure.Extensions;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
+// Локалізація
 builder.Services.AddLocalization();
+
+// Контролери та локалізація повідомлень
 builder.Services.AddControllers()
     .AddDataAnnotationsLocalization(options =>
-        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(ApiResources)));
-builder.Services.AddOpenApi();
+        options.DataAnnotationLocalizerProvider =
+            (_, factory) => factory.Create(typeof(ApiResources)));
+
+// Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// Обробка помилок
 builder.Services.AddProblemDetails(options =>
 {
     options.CustomizeProblemDetails = context =>
     {
-        var localizer = context.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<ApiResources>>();
-        var status = context.ProblemDetails.Status;
-        var resourcePrefix = status is >= 400 and <= 599 ? $"Errors.{status}" : "Errors.Generic";
+        var localizer = context.HttpContext.RequestServices
+            .GetRequiredService<IStringLocalizer<ApiResources>>();
 
-        context.ProblemDetails.Title = localizer[$"{resourcePrefix}.Title"];
-        context.ProblemDetails.Detail = localizer[$"{resourcePrefix}.Detail"];
-        context.ProblemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
+        var status = context.ProblemDetails.Status;
+
+        var resourcePrefix = status is >= 400 and <= 599
+            ? $"Errors.{status}"
+            : "Errors.Generic";
+
+        context.ProblemDetails.Title =
+            localizer[$"{resourcePrefix}.Title"];
+
+        context.ProblemDetails.Detail =
+            localizer[$"{resourcePrefix}.Detail"];
+
+        context.ProblemDetails.Extensions["traceId"] =
+            context.HttpContext.TraceIdentifier;
     };
 });
+
+// Налаштування мов
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     var supportedCultures = new[]
@@ -45,43 +65,41 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.SupportedUICultures = supportedCultures;
     options.ApplyCurrentCultureToResponseHeaders = true;
 });
-builder.Services.AddControllers();
-builder.Services.AddOpenApi();
 
-// Налаштування підключення до бази даних.
+// Підключення до бази даних
 builder.Services.AddDbContext<FreshContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
-
-// Реєстрація патерну Unit of Work.
+// Реєстрація Unit of Work
 builder.Services.AddScoped<IUnitOfWork, EFUnitOfWork>();
 
-// Реєстрація сервісів.
+// Реєстрація сервісів
 builder.Services.AddApplicationServices();
 
-// Реєстрація AutoMapper.
+// Реєстрація AutoMapper
 builder.Services.AddFreshAutoMapper();
-
-
-
 
 var app = builder.Build();
 
+// Middleware локалізації
 app.UseRequestLocalization();
+
+// Обробка помилок
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
-
-
-// Configure the HTTP request pipeline.
+// Swagger тільки в режимі Development
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
-// test comment
+
 app.UseHttpsRedirection();
+
 app.UseAuthorization();
+
 app.MapControllers();
 
 app.Run();

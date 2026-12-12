@@ -5,7 +5,7 @@ using ValidationException = Fresh.Application.Exceptions.ValidationException;
 
 namespace Fresh.WebApi.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/brands")]
     [ApiController]
     public class BrandController(IService<BrandDTO> brandService) : ControllerBase
     {
