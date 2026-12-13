@@ -387,15 +387,12 @@ namespace Fresh.Infrastructure.Migrations
                     b.Property<int>("SizeId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("SizeOptionId")
-                        .HasColumnType("int");
-
                     b.Property<int>("StockQuantity")
                         .HasColumnType("int");
 
                     b.HasKey("ProductSizeId");
 
-                    b.HasIndex("SizeOptionId");
+                    b.HasIndex("SizeId");
 
                     b.HasIndex("ProductId", "SizeId")
                         .IsUnique();
@@ -701,7 +698,9 @@ namespace Fresh.Infrastructure.Migrations
 
                     b.HasOne("Fresh.Domain.Entities.SizeOption", "SizeOption")
                         .WithMany("ProductSizes")
-                        .HasForeignKey("SizeOptionId");
+                        .HasForeignKey("SizeId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
 
                     b.Navigation("Product");
 

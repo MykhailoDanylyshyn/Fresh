@@ -156,6 +156,13 @@ namespace Fresh.Infrastructure.EF
             modelBuilder.Entity<BrandCollection>()
                 .Property(bc => bc.ShowOnBrandsPage)
                 .HasDefaultValue(true);
+
+            // Налаштовуємо зв'язок ProductSize і SizeOption
+            modelBuilder.Entity<ProductSize>()
+                .HasOne(ps => ps.SizeOption)
+                .WithMany(so => so.ProductSizes)
+                .HasForeignKey(ps => ps.SizeId)
+                .OnDelete(DeleteBehavior.NoAction);
         }
 
     }
