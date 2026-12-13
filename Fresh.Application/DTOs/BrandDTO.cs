@@ -12,12 +12,8 @@ namespace Fresh.Application.DTOs
         [Display(Name = "Бренд")]
         public required string BrandName { get; set; }
 
-        [Url(ErrorMessage = "Введіть коректне посилання на зображення.")]
         public string? ImageUrl { get; set; }
 
-        [Url(ErrorMessage = "Введіть коректне посилання на відео.")]
         public string? VideoUrl { get; set; }
-
-
     }
 }
