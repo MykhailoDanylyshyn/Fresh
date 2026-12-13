@@ -1,0 +1,184 @@
+:root {
+    --admin-header-accent: #8a6a2c;
+    --admin-header-accent-dark: #6f5322;
+    --admin-header-text: #111111;
+}
+
+/* Основний контейнер */
+
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background: #ffffff;
+    color: var(--admin-header-text);
+    font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Верхня чорна смуга */
+
+.admin-header__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 38px;
+    background: #000000;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.admin-header__separator {
+    color: #b08a45;
+}
+
+/* Логотип та назва панелі */
+
+.admin-header__mainbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    padding: 10px 40px;
+}
+
+.admin-header__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.admin-header__logo:hover {
+    opacity: 0.8;
+}
+
+.admin-header__logo img {
+    display: block;
+    width: auto;
+    height: 76px;
+    max-width: 260px;
+    object-fit: contain;
+}
+
+.admin-header__label {
+    position: absolute;
+    right: 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+}
+
+.admin-header__label span {
+    color: var(--admin-header-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.admin-header__label strong {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Навігація */
+
+.admin-header__nav {
+    height: 56px;
+    border-top: 1px solid #eeeeee;
+}
+
+.admin-header__nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-header__nav li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.admin-header__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    color: #111111;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.admin-header__link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--admin-header-accent);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.admin-header__link:hover,
+.admin-header__link.active {
+    color: var(--admin-header-accent);
+}
+
+.admin-header__link:hover::after,
+.admin-header__link.active::after {
+    transform: scaleX(1);
+}
+
+/* Адаптивність */
+
+@media (max-width: 760px) {
+    .admin-header__mainbar {
+        height: 85px;
+    }
+
+    .admin-header__logo img {
+        height: 58px;
+        max-width: 190px;
+    }
+
+    .admin-header__label {
+        display: none;
+    }
+
+    .admin-header__nav {
+        height: 48px;
+        overflow-x: auto;
+    }
+
+    .admin-header__nav ul {
+        justify-content: flex-start;
+        gap: 32px;
+        padding: 0 20px;
+        min-width: max-content;
+    }
+
+    .admin-header__link {
+        font-size: 13px;
+    }
+}
