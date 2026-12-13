@@ -12,6 +12,7 @@ import logoRu from "../../assets/logo-ru.png";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { LANGS, LANG_LABELS } from "../../i18n/translations";
 import type { Lang, TranslationKey } from "../../i18n/translations";
+import BrandsMegaMenu from "../brands/BrandsMegaMenu";
 
 type NavItem = { label: TranslationKey; to: string; variant?: "accent" | "sale" };
 
@@ -45,6 +46,7 @@ type HeaderProps = {
 
 export default function Header({ cartCount = 0 }: HeaderProps) {
     const [query, setQuery] = useState("");
+    const [activeMenu, setActiveMenu] = useState<"brands" | null>(null);
     const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
     const navigate = useNavigate();
     const { t, lang, setLang } = useLanguage();
@@ -152,21 +154,54 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                 </div>
             </div>
 
-            {/* Головне меню */}
-            <nav className="mainnav" aria-label={t("header.mainMenu")}>
-                <ul>
-                    {NAV_ITEMS.map((item) => (
-                        <li key={item.to}>
-                            <Link
-                                to={item.to}
-                                className={`mainnav__link${item.variant ? ` mainnav__link--${item.variant}` : ""}${current === item.to ? " active" : ""}`}
-                            >
-                                {t(item.label)}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </nav>
+           {/* Головне меню */}
+<nav onClick={() => setActiveMenu(null)}
+    className="mainnav"
+    aria-label={t("header.mainMenu")}
+    onMouseLeave={() => setActiveMenu(null)}
+    onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setActiveMenu(null);
+        }
+    }}
+>
+    <ul>
+        {NAV_ITEMS.map((item) => {
+            const isBrandsItem = item.to === "/brands";
+
+            return (
+                <li
+                    key={item.to}
+                    onMouseEnter={() =>
+                        setActiveMenu(isBrandsItem ? "brands" : null)
+                    }
+                    onFocus={() => {
+                        if (isBrandsItem) {
+                            setActiveMenu("brands");
+                        }
+                    }}
+                >
+                    <Link
+                        to={item.to}
+                        className={`mainnav__link${item.variant ? ` mainnav__link--${item.variant}` : ""}${current === item.to ? " active" : ""}`}
+                        aria-haspopup={isBrandsItem ? "true" : undefined}
+                        aria-expanded={
+                            isBrandsItem
+                                ? activeMenu === "brands"
+                                : undefined
+                        }
+                    >
+                        {t(item.label)}
+                    </Link>
+
+                    {isBrandsItem && activeMenu === "brands" && (
+                        <BrandsMegaMenu />
+                    )}
+                </li>
+            );
+        })}
+    </ul>
+</nav>
         </header>
     );
 }
