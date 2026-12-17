@@ -52,7 +52,7 @@ public class CategoryService(IUnitOfWork database, IMapper mapper)
     }
 
 
-    public async Task<CategoryDTO> Get(int id)
+    public async Task<CategoryDTO?> Get(int id)
     {
         var category = await database.Categories.Get(id);
 

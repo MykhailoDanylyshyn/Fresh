@@ -67,7 +67,8 @@ public class ProductCatalogService(FreshContext context)
             string searchTerm = search.Trim();
 
             query = query.Where(p =>
-                p.ProductName.Contains(searchTerm));
+                p.ProductName.Contains(searchTerm) || p.ProductCode.Contains(searchTerm) ||
+                (p.Brand != null && p.Brand.BrandName.Contains(searchTerm)));
         }
 
         // Загальна кількість товарів після фільтрації.
@@ -97,6 +98,9 @@ public class ProductCatalogService(FreshContext context)
             .Select(p => new ProductDTO
             {
                 ProductId = p.ProductId,
+                BrandId = p.BrandId,
+                CategoryId = p.CategoryId,
+                ColorId = p.ColorId,
                 ProductName = p.ProductName,
                 ProductCode = p.ProductCode,
                 Description = p.Description,

@@ -1,0 +1,1056 @@
+/* Сторінка керування брендами */
+
+.brands-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+/* Заголовок сторінки */
+
+.brands-page__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.brands-page__eyebrow,
+.brand-form-card__eyebrow {
+    margin: 0 0 8px;
+    color: #398557;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.brands-page h1 {
+    margin: 0;
+    color: #26352d;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.brands-page__description {
+    margin-top: 10px;
+    color: #78857c;
+    font-size: 15px;
+}
+
+/* Загальні кнопки */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Додавання та збереження */
+
+.button--primary {
+    background: #398557;
+    color: #ffffff;
+}
+
+.button--primary:hover:not(:disabled) {
+    background: #286641;
+}
+
+/* Скасування */
+
+.button--secondary {
+    background: #ffffff;
+    color: #536258;
+    border-color: #e3eae4;
+}
+
+.button--secondary:hover:not(:disabled) {
+    background: #f3f6f3;
+}
+
+/* Редагування */
+
+.button--edit {
+    min-height: 34px;
+    padding: 7px 12px;
+    background: #eaf4ed;
+    color: #286641;
+}
+
+.button--edit:hover:not(:disabled) {
+    background: #dceee1;
+}
+
+/* Видалення */
+
+.button--delete {
+    min-height: 34px;
+    padding: 7px 12px;
+    background: #fff0ef;
+    color: #d94f4f;
+}
+
+.button--delete:hover:not(:disabled) {
+    background: #ffe1df;
+}
+
+/* Форма бренду */
+
+.brand-form-card {
+    margin-bottom: 32px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 75, 48, 0.06);
+}
+
+.brand-form-card__header {
+    margin-bottom: 24px;
+}
+
+.brand-form-card h2 {
+    margin: 0;
+    color: #26352d;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.brand-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 680px;
+}
+
+.brand-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.brand-form__field label {
+    color: #3b4b40;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Поле назви */
+
+.brand-form__input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    color: #26352d;
+    background: #fbfcfb;
+    border: 1px solid #dce5dd;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.brand-form__input:focus {
+    border-color: #398557;
+    box-shadow: 0 0 0 3px rgba(57, 133, 87, 0.12);
+}
+
+.brand-form__input::placeholder {
+    color: #a1aaa3;
+}
+
+/* Завантаження файлів */
+
+.brand-form__file {
+    width: 100%;
+    padding: 12px;
+    color: #59675d;
+    background: #fbfcfb;
+    border: 1px dashed #cbd9ce;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.brand-form__file::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 12px;
+    color: #286641;
+    background: #eaf4ed;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.brand-form__hint {
+    color: #78857c;
+    font-size: 12px;
+}
+
+.brand-form__current-file,
+.brand-form__selected-file {
+    margin: 0;
+    font-size: 13px;
+}
+
+.brand-form__current-file {
+    color: #286641;
+}
+
+.brand-form__selected-file {
+    color: #476d54;
+    font-weight: 600;
+}
+
+/* Кнопки форми */
+
+.brand-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 6px;
+}
+
+/* Список брендів */
+
+.brand-list {
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 75, 48, 0.06);
+}
+
+.brand-list__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.brand-list__header h2 {
+    margin: 0;
+    color: #26352d;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* Кількість брендів */
+
+.brand-list__count {
+    padding: 6px 12px;
+    color: #286641;
+    background: #eaf4ed;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Таблиця */
+
+.brand-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.brand-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.brand-table thead {
+    background: #f5f8f5;
+}
+
+.brand-table th {
+    padding: 14px 16px;
+    color: #718076;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.brand-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf1ed;
+    color: #526057;
+    font-size: 14px;
+}
+
+.brand-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.brand-table tbody tr:hover {
+    background: #fafcf9;
+}
+
+.brand-table__id {
+    color: #89968c !important;
+    font-size: 13px !important;
+}
+
+.brand-table__name {
+    color: #26352d !important;
+    font-weight: 600;
+}
+
+/* Кнопки дій у таблиці */
+
+.brand-table__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Порожній список */
+
+.brand-table__empty {
+    padding: 36px !important;
+    color: #78857c !important;
+    text-align: center;
+}
+
+/* Статуси медіафайлів */
+
+.status {
+    display: inline-block;
+    min-width: 58px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status--yes {
+    color: #287044;
+    background: #e7f4e9;
+}
+
+.status--no {
+    color: #89938c;
+    background: #f0f2f0;
+}
+
+/* Адаптивність */
+
+@media (max-width: 768px) {
+    .brands-page {
+        padding: 24px 16px;
+    }
+
+    .brands-page__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .brands-page h1 {
+        font-size: 27px;
+    }
+
+    .brand-form-card,
+    .brand-list {
+        padding: 20px 16px;
+    }
+
+    .brand-table {
+        min-width: 650px;
+    }
+
+
+    
+}
+
+@media (max-width: 480px) {
+    .brands-page {
+        padding: 20px 12px;
+    }
+
+    .brands-page h1 {
+        font-size: 24px;
+    }
+
+    .brand-list__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .brand-form__actions {
+        flex-direction: column;
+    }
+
+    .brand-form__actions .button {
+        width: 100%;
+    }
+}
+
+/* Мініатюри зображень брендів */
+
+.brand-table td img.brand-table__image {
+    display: block;
+    width: 50px !important;
+    height: 50px !important;
+    max-width: 50px !important;
+    max-height: 50px !important;
+    object-fit: contain;
+    padding: 3px;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 8px;
+}
+
+/* Розташування списку та форми */
+
+.brands-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.brands-layout--with-form {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
+}
+
+.brands-layout__list {
+    min-width: 0;
+}
+
+.brands-layout__form {
+    min-width: 0;
+}
+
+.brands-layout__form .brand-form-card {
+    position: sticky;
+    top: 24px;
+    margin: 0;
+}
+
+.brands-layout__form .brand-form {
+    max-width: 100%;
+}
+
+/* Адаптивність */
+
+@media (max-width: 1000px) {
+    .brands-layout--with-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .brands-layout__form .brand-form-card {
+        position: static;
+    }
+}
+
+/* Пагінація */
+
+.brand-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #edf1ed;
+}
+
+.brand-pagination__info {
+    color: #78857c;
+    font-size: 13px;
+}
+
+.brand-pagination__buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.brand-pagination__arrow,
+.brand-pagination__number {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    color: #536258;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.brand-pagination__arrow:hover:not(:disabled),
+.brand-pagination__number:hover {
+    color: #286641;
+    background: #eaf4ed;
+    border-color: #c8dfce;
+}
+
+.brand-pagination__number--active {
+    color: #ffffff;
+    background: #398557;
+    border-color: #398557;
+}
+
+.brand-pagination__number--active:hover {
+    color: #ffffff;
+    background: #286641;
+}
+
+.brand-pagination__arrow:disabled {
+    color: #b7c0b9;
+    background: #f5f7f5;
+    cursor: not-allowed;
+}
+
+/* Заголовок списку */
+
+.brand-list {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 75, 48, 0.06);
+}
+
+.brand-list__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.brand-list__header h2 {
+    margin: 0;
+    color: #26352d;
+    font-size: 21px;
+}
+
+.brand-list__subtitle {
+    margin-top: 5px;
+    color: #89968c;
+    font-size: 13px;
+}
+
+.brand-list__count {
+    padding: 7px 12px;
+    color: #286641;
+    background: #eaf4ed;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Пагінація */
+
+.brand-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 12px 0;
+    border-top: 1px solid #edf1ed;
+    border-bottom: 1px solid #edf1ed;
+}
+
+.brand-pagination__info {
+    color: #78857c;
+    font-size: 13px;
+}
+
+.brand-pagination__buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.brand-pagination__arrow,
+.brand-pagination__number {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 9px;
+    color: #536258;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.brand-pagination__arrow:hover:not(:disabled),
+.brand-pagination__number:hover {
+    color: #286641;
+    background: #eaf4ed;
+}
+
+.brand-pagination__number--active {
+    color: #ffffff;
+    background: #398557;
+    border-color: #398557;
+}
+
+.brand-pagination__number--active:hover {
+    color: #ffffff;
+    background: #286641;
+}
+
+.brand-pagination__arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Таблиця */
+
+.brand-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.brand-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.brand-table thead {
+    background: #f5f8f5;
+}
+
+.brand-table th {
+    padding: 13px 12px;
+    color: #718076;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.brand-table td {
+    padding: 11px 12px;
+    color: #526057;
+    font-size: 14px;
+    border-bottom: 1px solid #edf1ed;
+    vertical-align: middle;
+}
+
+.brand-table tbody tr:hover {
+    background: #fafcf9;
+}
+
+.brand-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.brand-table__image {
+    display: block;
+    width: 48px !important;
+    height: 48px !important;
+    object-fit: contain;
+    padding: 3px;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 7px;
+}
+
+.brand-table__no-image {
+    width: 70px;
+    color: #a0aaa2;
+    font-size: 11px;
+}
+
+.brand-table__id {
+    color: #89968c;
+}
+
+.brand-table__name {
+    color: #26352d !important;
+    font-weight: 600;
+}
+
+.brand-table__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.brand-table__actions .button {
+    min-height: 32px;
+    padding: 6px 9px;
+    font-size: 12px;
+}
+
+.brand-table__empty {
+    padding: 35px !important;
+    color: #89968c !important;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .brand-list {
+        padding: 16px;
+    }
+
+    .brand-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .brand-table {
+        min-width: 520px;
+    }
+}
+
+/* Форма додавання та редагування бренду */
+
+.brand-form-card {
+    width: 100%;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 75, 48, 0.06);
+}
+
+.brand-form-card__header {
+    margin-bottom: 26px;
+}
+
+.brand-form-card__eyebrow {
+    margin-bottom: 7px;
+    color: #398557;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.brand-form-card__header h2 {
+    margin: 0;
+    color: #26352d;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.brand-form-card__description {
+    margin-top: 9px;
+    color: #89968c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Поля форми */
+
+.brand-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.brand-form__field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+}
+
+.brand-form__field label {
+    display: block;
+    color: #37473c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.brand-form__input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    background: #fbfcfb;
+    color: #26352d;
+    border: 1px solid #dce5dd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.brand-form__input:focus {
+    border-color: #398557;
+    box-shadow: 0 0 0 3px rgba(57, 133, 87, 0.12);
+}
+
+/* Вибір файлів */
+
+.brand-form__file {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    background: #f8faf8;
+    color: #59675d;
+    border: 1px dashed #cbd9ce;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.brand-form__file::file-selector-button {
+    margin-right: 10px;
+    padding: 8px 11px;
+    color: #286641;
+    background: #eaf4ed;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.brand-form__hint {
+    margin: 0;
+    color: #89968c;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.brand-form__current-file,
+.brand-form__selected-file {
+    margin: 0;
+    font-size: 12px;
+}
+
+.brand-form__current-file {
+    color: #398557;
+}
+
+.brand-form__selected-file {
+    color: #286641;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Кнопки форми */
+
+.brand-form__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.brand-form__actions .button {
+    width: 100%;
+    min-height: 42px;
+}
+
+/* Форма праворуч */
+
+.brands-layout--with-form {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.brands-layout__form {
+    min-width: 0;
+}
+
+.brands-layout__form .brand-form-card {
+    margin: 0;
+}
+
+@media (max-width: 1000px) {
+    .brands-layout--with-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Форма керування колекцією */
+
+.brand-collection-form__settings,
+.brand-collection-form__brands {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.brand-collection-form__title {
+    margin: 0;
+    color: #37473c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.brand-collection-form__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #526057;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.brand-collection-form__checkbox input,
+.brand-collection-form__brand input {
+    width: 16px;
+    height: 16px;
+    accent-color: #398557;
+    cursor: pointer;
+}
+
+.brand-collection-form__brands-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.brand-collection-form__brands-header span {
+    color: #398557;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.brand-collection-form__brands-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 8px;
+    background: #fbfcfb;
+    border: 1px solid #e3eae4;
+    border-radius: 8px;
+}
+
+.brand-collection-form__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 6px;
+    color: #526057;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.brand-collection-form__brand:hover {
+    background: #eaf4ed;
+}
+
+.brand-collection-form__empty {
+    margin: 0;
+    padding: 15px;
+    color: #89968c;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Форма керування колекцією */
+
+.brand-collection-form__settings,
+.brand-collection-form__brands {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.brand-collection-form__title {
+    margin: 0;
+    color: #37473c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.brand-collection-form__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #526057;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.brand-collection-form__checkbox input,
+.brand-collection-form__brand input {
+    width: 16px;
+    height: 16px;
+    accent-color: #398557;
+    cursor: pointer;
+}
+
+.brand-collection-form__brands-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.brand-collection-form__brands-header span {
+    color: #398557;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.brand-collection-form__brands-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 8px;
+    background: #fbfcfb;
+    border: 1px solid #e3eae4;
+    border-radius: 8px;
+}
+
+.brand-collection-form__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 6px;
+    color: #526057;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.brand-collection-form__brand:hover {
+    background: #eaf4ed;
+}
+
+.brand-collection-form__empty {
+    margin: 0;
+    padding: 15px;
+    color: #89968c;
+    font-size: 13px;
+    text-align: center;
+}

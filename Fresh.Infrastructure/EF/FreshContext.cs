@@ -12,6 +12,8 @@ namespace Fresh.Infrastructure.EF
         }
 
         public DbSet<Brand> Brands => Set<Brand>();
+        public DbSet<BrandCollection> BrandCollections { get; set; }
+        public DbSet<BrandCollectionBrand> BrandCollectionBrands { get; set; }
         public DbSet<Category> Categories => Set<Category>();
         public DbSet<Product> Products => Set<Product>();
         public DbSet<ColorProduct> Colors => Set<ColorProduct>();
@@ -43,8 +45,8 @@ namespace Fresh.Infrastructure.EF
 
             // Забороняємо повторення однакових розмірів для одного товару
             modelBuilder.Entity<ProductSize>()
-    .HasIndex(ps => new { ps.ProductId, ps.SizeOptionId })
-    .IsUnique();
+                .HasIndex(ps => new { ps.ProductId, ps.SizeId })
+                .IsUnique();
 
             // Забороняємо дублювання товарів в одній колекції
             modelBuilder.Entity<CollectionProduct>()
@@ -132,6 +134,35 @@ namespace Fresh.Infrastructure.EF
             modelBuilder.Entity<CartItem>()
                 .HasIndex(ci => new { ci.CartId, ci.ProductSizeId })
                 .IsUnique();
+
+            // Зв'язок Brand і BrandCollection через проміжну таблицю
+            modelBuilder.Entity<BrandCollectionBrand>()
+                .HasKey(bcb => new { bcb.BrandId, bcb.BrandCollectionId });
+
+            modelBuilder.Entity<BrandCollectionBrand>()
+                .HasOne(bcb => bcb.Brand)
+                .WithMany(b => b.BrandCollections)
+                .HasForeignKey(bcb => bcb.BrandId);
+
+            modelBuilder.Entity<BrandCollectionBrand>()
+                .HasOne(bcb => bcb.BrandCollection)
+                .WithMany(bc => bc.Brands)
+                .HasForeignKey(bcb => bcb.BrandCollectionId);
+
+            modelBuilder.Entity<BrandCollection>()
+                .Property(bc => bc.ShowInNavigation)
+                .HasDefaultValue(false);
+
+            modelBuilder.Entity<BrandCollection>()
+                .Property(bc => bc.ShowOnBrandsPage)
+                .HasDefaultValue(true);
+
+            // Налаштовуємо зв'язок ProductSize і SizeOption
+            modelBuilder.Entity<ProductSize>()
+                .HasOne(ps => ps.SizeOption)
+                .WithMany(so => so.ProductSizes)
+                .HasForeignKey(ps => ps.SizeId)
+                .OnDelete(DeleteBehavior.NoAction);
         }
 
     }

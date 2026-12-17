@@ -1,10 +1,11 @@
-﻿using Fresh.Application.DTOs;
+using Fresh.Application.DTOs;
 using Fresh.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ValidationException = Fresh.Application.Exceptions.ValidationException;
 
 namespace Fresh.WebApi.Controllers
 {
+    [Route("api/[controller]")]
     [Route("api/categories")]
     [ApiController]
     public class CategoryController(IService<CategoryDTO> categoryService) : ControllerBase

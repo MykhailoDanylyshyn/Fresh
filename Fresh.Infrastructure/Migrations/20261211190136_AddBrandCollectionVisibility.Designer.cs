@@ -4,6 +4,7 @@ using Fresh.Infrastructure.EF;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -11,13 +12,15 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Fresh.Infrastructure.EF.Migrations
 {
     [DbContext(typeof(FreshContext))]
-    partial class FreshContextModelSnapshot : ModelSnapshot
+    [Migration("20261211190136_AddBrandCollectionVisibility")]
+    partial class AddBrandCollectionVisibility
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -34,9 +37,57 @@ namespace Fresh.Infrastructure.EF.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VideoUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("BrandId");
 
                     b.ToTable("Brands");
+                });
+
+            modelBuilder.Entity("Fresh.Domain.Entities.BrandCollection", b =>
+                {
+                    b.Property<int>("BrandCollectionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BrandCollectionId"));
+
+                    b.Property<string>("CollectionName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("ShowInNavigation")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("ShowOnBrandsPage")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.HasKey("BrandCollectionId");
+
+                    b.ToTable("BrandCollections");
+                });
+
+            modelBuilder.Entity("Fresh.Domain.Entities.BrandCollectionBrand", b =>
+                {
+                    b.Property<int>("BrandId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BrandCollectionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BrandId", "BrandCollectionId");
+
+                    b.HasIndex("BrandCollectionId");
+
+                    b.ToTable("BrandCollectionBrands");
                 });
 
             modelBuilder.Entity("Fresh.Domain.Entities.Cart", b =>
@@ -496,6 +547,25 @@ namespace Fresh.Infrastructure.EF.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Fresh.Domain.Entities.BrandCollectionBrand", b =>
+                {
+                    b.HasOne("Fresh.Domain.Entities.BrandCollection", "BrandCollection")
+                        .WithMany("Brands")
+                        .HasForeignKey("BrandCollectionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Fresh.Domain.Entities.Brand", "Brand")
+                        .WithMany("BrandCollections")
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Brand");
+
+                    b.Navigation("BrandCollection");
+                });
+
             modelBuilder.Entity("Fresh.Domain.Entities.Cart", b =>
                 {
                     b.HasOne("Fresh.Domain.Entities.User", "User")
@@ -654,7 +724,14 @@ namespace Fresh.Infrastructure.EF.Migrations
 
             modelBuilder.Entity("Fresh.Domain.Entities.Brand", b =>
                 {
+                    b.Navigation("BrandCollections");
+
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Fresh.Domain.Entities.BrandCollection", b =>
+                {
+                    b.Navigation("Brands");
                 });
 
             modelBuilder.Entity("Fresh.Domain.Entities.Cart", b =>
