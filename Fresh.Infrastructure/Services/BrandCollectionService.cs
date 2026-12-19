@@ -31,6 +31,8 @@ public class BrandCollectionService(IUnitOfWork database, IMapper mapper)
                 nameof(collectionDto.BrandCollectionId));
 
         collection.CollectionName = collectionDto.CollectionName;
+        collection.ShowInNavigation = collectionDto.ShowInNavigation;
+        collection.ShowOnBrandsPage = collectionDto.ShowOnBrandsPage;
 
         database.BrandCollections.Update(collection);
         await database.Save();
@@ -49,7 +51,7 @@ public class BrandCollectionService(IUnitOfWork database, IMapper mapper)
     }
 
     // Отримання колекції разом із брендами
-    public async Task<BrandCollectionDTO> Get(int id)
+    public async Task<BrandCollectionDTO?> Get(int id)
     {
         var collection = await database.BrandCollections.GetWithBrands(id);
 

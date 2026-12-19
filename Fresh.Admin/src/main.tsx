@@ -1,10 +1,21 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import App from './App';
+import './index.css';
+
+import { BrandsProvider } from './context/BrandsContext';
+import { CategoriesProvider } from './context/CategoriesContext';
+import { BrandCollectionsProvider } from './context/BrandCollectionsContext';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+        <BrandsProvider>
+            <CategoriesProvider>
+                <BrandCollectionsProvider>
+                    <App />
+                </BrandCollectionsProvider>
+            </CategoriesProvider>
+        </BrandsProvider>
+    </React.StrictMode>
+);

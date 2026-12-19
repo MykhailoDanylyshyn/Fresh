@@ -30,13 +30,16 @@ builder.Services.AddControllers()
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(ApiResources)));
 builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 // Прив'язка налаштувань JWT із секції "JwtSettings"
 builder.Services.Configure<JwtSettings>(
     builder.Configuration.GetSection(JwtSettings.SectionName));
-// Налаштування підключення до локальної бази даних SQLite
+var connection = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connection))
+    throw new InvalidOperationException("Set ConnectionStrings__DefaultConnection for SQL Server.");
 builder.Services.AddDbContext<FreshContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(connection));
 
 // Реєстрація репозиторіїв та UseCase для товарів
 builder.Services.AddScoped<IProductReadRepository, ProductReadRepository>();
@@ -55,6 +58,7 @@ builder.Services.AddScoped<IUnitOfWork, EFUnitOfWork>();
 
 // Реєстрація сервісів
 builder.Services.AddApplicationServices();
+builder.Services.AddScoped<IProductImageStorage, Fresh.WebApi.Services.ProductImageStorage>();
 
 // Реєстрація AutoMapper
 builder.Services.AddFreshAutoMapper();
@@ -65,6 +69,9 @@ var jwtSettings = builder.Configuration
     .GetSection(JwtSettings.SectionName)
     .Get<JwtSettings>()
     ?? throw new InvalidOperationException("JWT settings не налаштовані.");
+
+if (string.IsNullOrWhiteSpace(jwtSettings.SecretKey) || Encoding.UTF8.GetByteCount(jwtSettings.SecretKey) < 32)
+    throw new InvalidOperationException("Set JwtSettings__SecretKey (at least 32 random bytes).");
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -147,6 +154,8 @@ app.UseStatusCodePages();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 // Підключення CORS до основного конвеєра запитів

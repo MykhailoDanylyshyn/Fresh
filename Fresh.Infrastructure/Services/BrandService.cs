@@ -54,7 +54,7 @@ public class BrandService(IUnitOfWork database, IMapper mapper)
     }
 
 
-    public async Task<BrandDTO> Get(int id)
+    public async Task<BrandDTO?> Get(int id)
     {
         var brand = await database.Brands.Get(id);
 

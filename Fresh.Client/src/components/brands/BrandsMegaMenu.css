@@ -1,0 +1,253 @@
+/* ---------- Головний контейнер меню ---------- */
+
+.mega-menu-grid {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 110;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    column-gap: 50px;
+
+    width: 100%;
+    height: 500px;
+    max-height: calc(100vh - 220px);
+
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    padding: 12px 50px 16px;
+    background: #fff;
+
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.mega-menu-grid--message {
+    display: block;
+    padding: 30px 50px;
+    font-size: 15px;
+}
+
+/* ---------- Ліва частина: колонки колекцій ---------- */
+
+.mega-menu-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 42px;
+
+    min-width: 0;
+}
+
+.mega-menu-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px; /* Було 34px */
+    min-width: 0;
+}
+
+.mega-menu-category {
+    width: 100%;
+}
+
+.mega-menu-column-title {
+    margin: 4px 0 12px; /* Було 19px знизу */
+    color: #111;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+/* Список брендів */
+
+.mainnav .mega-menu-brand-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 7px; /* Було 14px */
+
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mainnav .mega-menu-brand-list li {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.mega-menu-brand-link {
+    display: inline-block;
+
+    color: #111;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: 0;
+
+    transition: color 0.2s ease;
+}
+
+.mega-menu-brand-link:hover {
+    color: #8a6a2c;
+}
+
+/* ---------- Права частина: промофотографії ---------- */
+
+.mega-menu-promotions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+
+    min-width: 0;
+    gap: 18px;
+}
+
+.mega-menu-promo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+}
+
+.mega-menu-promo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+
+    color: #111;
+    text-decoration: none;
+}
+
+.mega-menu-promo-image {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #f3f3f3;
+    transition: opacity 0.2s ease;
+}
+
+.mega-menu-promo-card:hover .mega-menu-promo-image {
+    opacity: 0.85;
+}
+
+.mega-menu-promo-name {
+    display: block;
+    width: 100%;
+
+    margin-top: 13px;
+
+    color: #111;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* ---------- Кнопка магазину брендів ---------- */
+
+.mega-menu-shop-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+
+    min-height: 36px;
+    padding: 0 14px;
+
+    border: 1px solid #111;
+    border-radius: 4px;
+
+    color: #111;
+    background: #fff;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.mega-menu-shop-link:hover {
+    background: #111;
+    color: #fff;
+}
+
+/* ---------- Адаптивність ---------- */
+
+@media (max-width: 1400px) {
+    .mega-menu-grid {
+        grid-template-columns: minmax(0, 1fr) 360px;
+        column-gap: 35px;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .mega-menu-categories {
+        column-gap: 25px;
+    }
+
+    .mega-menu-promo-grid {
+        gap: 16px 12px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .mega-menu-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .mega-menu-promotions {
+        max-width: 500px;
+        width: 100%;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 650px) {
+    .mega-menu-grid {
+        padding: 22px 18px;
+    }
+
+    .mega-menu-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 30px;
+    }
+
+    .mega-menu-promo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mega-menu-column-title {
+        font-size: 15px;
+    }
+
+    .mega-menu-brand-link {
+        font-size: 13px;
+    }
+
+    .mega-menu-shop-link {
+        font-size: 15px;
+    }
+}

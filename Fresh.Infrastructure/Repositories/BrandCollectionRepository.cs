@@ -10,7 +10,7 @@ namespace Fresh.Infrastructure.Repositories
     {
         public async Task<BrandCollection?> GetWithBrands(int id)
         {
-            return await db.BrandCollections
+            return await _dbSet
                 .Include(bc => bc.Brands)
                     .ThenInclude(bcb => bcb.Brand)
                 .FirstOrDefaultAsync(bc => bc.BrandCollectionId == id);
@@ -18,7 +18,7 @@ namespace Fresh.Infrastructure.Repositories
 
         public async Task<IEnumerable<BrandCollection>> GetAllWithBrands()
         {
-            return await db.BrandCollections
+            return await _dbSet
                 .Include(bc => bc.Brands)
                     .ThenInclude(bcb => bcb.Brand)
                 .ToListAsync();
@@ -27,11 +27,11 @@ namespace Fresh.Infrastructure.Repositories
         // Видалення бренду з колекції
         public async Task RemoveBrand(int collectionId, int brandId)
         {
-            var relation = await db.BrandCollectionBrands.FindAsync(
+            var relation = await Context.BrandCollectionBrands.FindAsync(
                 brandId, collectionId);
 
             if (relation != null)
-                db.BrandCollectionBrands.Remove(relation);
+                Context.BrandCollectionBrands.Remove(relation);
         }
     }
 }

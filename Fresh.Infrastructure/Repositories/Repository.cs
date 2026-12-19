@@ -8,7 +8,8 @@ namespace Fresh.Infrastructure.Repositories;
 public class Repository<T>(FreshContext db) : IRepository<T>
     where T : class
 {
-    private readonly DbSet<T> _dbSet = db.Set<T>();
+    protected FreshContext Context => db;
+    protected readonly DbSet<T> _dbSet = db.Set<T>();
 
     public async Task<IEnumerable<T>> GetAll()
     {

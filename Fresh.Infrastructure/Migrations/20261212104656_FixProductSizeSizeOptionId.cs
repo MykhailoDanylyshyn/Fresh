@@ -10,6 +10,12 @@ namespace Fresh.Infrastructure.EF.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.Sql("""
+                IF EXISTS (SELECT 1 FROM ProductSizes WHERE SizeOptionId IS NOT NULL AND SizeOptionId <> SizeId)
+                    THROW 51000, 'Conflicting size IDs. Resolve before migration.', 1;
+                UPDATE ProductSizes SET SizeOptionId = SizeId WHERE SizeOptionId IS NULL;
+                """);
+
             migrationBuilder.DropIndex(
                 name: "IX_ProductSizes_ProductId_SizeId",
                 table: "ProductSizes");
@@ -55,6 +61,7 @@ namespace Fresh.Infrastructure.EF.Migrations
                 type: "int",
                 nullable: false,
                 defaultValue: 0);
+            migrationBuilder.Sql("UPDATE ProductSizes SET SizeId = SizeOptionId;");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProductSizes_ProductId_SizeId",

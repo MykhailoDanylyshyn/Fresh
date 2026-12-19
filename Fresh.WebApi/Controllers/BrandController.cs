@@ -1,4 +1,4 @@
-﻿using Fresh.Application.DTOs;
+using Fresh.Application.DTOs;
 using Fresh.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Hosting;
@@ -9,6 +9,7 @@ using ValidationException = Fresh.Application.Exceptions.ValidationException;
 namespace Fresh.WebApi.Controllers
 {
     [Route("api/[controller]")]
+    [Route("api/brands")]
     [ApiController]
     public class BrandController(
     IService<BrandDTO> brandService,

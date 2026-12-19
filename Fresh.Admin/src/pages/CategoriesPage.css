@@ -1,0 +1,447 @@
+/* Сторінка керування категоріями */
+
+.categories-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+/* Заголовок сторінки */
+
+.categories-page__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.categories-page__eyebrow,
+.category-form-card__eyebrow {
+    margin: 0 0 8px;
+    color: #398557;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.categories-page h1 {
+    margin: 0;
+    color: #26352d;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.categories-page__description {
+    margin-top: 10px;
+    color: #78857c;
+    font-size: 15px;
+}
+
+/* Загальні кнопки */
+
+.categories-page .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.categories-page .button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.categories-page .button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Додавання та збереження */
+
+.categories-page .button--primary {
+    background: #398557;
+    color: #ffffff;
+}
+
+.categories-page .button--primary:hover:not(:disabled) {
+    background: #286641;
+}
+
+/* Скасування */
+
+.categories-page .button--secondary {
+    background: #ffffff;
+    color: #536258;
+    border-color: #e3eae4;
+}
+
+.categories-page .button--secondary:hover:not(:disabled) {
+    background: #f3f6f3;
+}
+
+/* Редагування */
+
+.categories-page .button--edit {
+    min-height: 34px;
+    padding: 7px 12px;
+    background: #eaf4ed;
+    color: #286641;
+}
+
+.categories-page .button--edit:hover:not(:disabled) {
+    background: #dceee1;
+}
+
+/* Видалення */
+
+.categories-page .button--delete {
+    min-height: 34px;
+    padding: 7px 12px;
+    background: #fff0ef;
+    color: #d94f4f;
+}
+
+.categories-page .button--delete:hover:not(:disabled) {
+    background: #ffe1df;
+}
+
+/* Розташування списку та форми */
+
+.categories-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.categories-layout--with-form {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
+}
+
+.categories-layout__list,
+.categories-layout__form {
+    min-width: 0;
+}
+
+.categories-layout__form .category-form-card {
+    position: sticky;
+    top: 24px;
+    margin: 0;
+}
+
+/* Список категорій */
+
+.category-list {
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 75, 48, 0.06);
+}
+
+.category-list__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.category-list__header h2 {
+    margin: 0;
+    color: #26352d;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* Кількість категорій */
+
+.category-list__count {
+    padding: 6px 12px;
+    color: #286641;
+    background: #eaf4ed;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Таблиця */
+
+.category-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.category-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.category-table thead {
+    background: #f5f8f5;
+}
+
+.category-table th {
+    padding: 14px 16px;
+    color: #718076;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.category-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf1ed;
+    color: #526057;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.category-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.category-table tbody tr:hover {
+    background: #fafcf9;
+}
+
+.category-table__id {
+    width: 70px;
+    color: #89968c !important;
+    font-size: 13px !important;
+}
+
+.category-table__name {
+    color: #26352d !important;
+    font-weight: 600;
+}
+
+/* Кнопки дій у таблиці */
+
+.category-table__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category-table__actions .button {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+/* Порожній список */
+
+.category-table__empty {
+    padding: 36px !important;
+    color: #78857c !important;
+    text-align: center;
+}
+
+/* Форма категорії */
+
+.category-form-card {
+    width: 100%;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e3eae4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 75, 48, 0.06);
+}
+
+.category-form-card__header {
+    margin-bottom: 26px;
+}
+
+.category-form-card__eyebrow {
+    margin-bottom: 7px;
+}
+
+.category-form-card__header h2 {
+    margin: 0;
+    color: #26352d;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.category-form-card__description {
+    margin-top: 9px;
+    color: #89968c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Поля форми */
+
+.category-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.category-form__field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+}
+
+.category-form__field label {
+    display: block;
+    color: #37473c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-form__input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    color: #26352d;
+    background: #fbfcfb;
+    border: 1px solid #dce5dd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.category-form__input:focus {
+    border-color: #398557;
+    box-shadow: 0 0 0 3px rgba(57, 133, 87, 0.12);
+}
+
+.category-form__input::placeholder {
+    color: #a1aaa3;
+}
+
+/* Кнопки форми */
+
+.category-form__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.category-form__actions .button {
+    width: 100%;
+    min-height: 42px;
+}
+
+/* Адаптивність */
+
+@media (max-width: 1000px) {
+    .categories-layout--with-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .categories-layout__form .category-form-card {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .categories-page {
+        padding: 24px 16px;
+    }
+
+    .categories-page__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .categories-page h1 {
+        font-size: 27px;
+    }
+
+    .category-form-card,
+    .category-list {
+        padding: 20px 16px;
+    }
+
+    .category-table {
+        min-width: 550px;
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-page {
+        padding: 20px 12px;
+    }
+
+    .categories-page h1 {
+        font-size: 24px;
+    }
+
+    .category-list__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Вкладки брендів та колекцій */
+
+.brands-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e3eae4;
+}
+
+.brands-tabs__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    color: #78857c;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.brands-tabs__button:hover {
+    color: #286641;
+    background: #eaf4ed;
+}
+
+.brands-tabs__button--active {
+    color: #286641;
+    background: #eaf4ed;
+}
+
+.brands-tabs__button span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    color: #286641;
+    background: #ffffff;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}

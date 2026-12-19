@@ -28,3 +28,15 @@ pnpm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Local development settings and generated product media
+/Fresh.WebApi/appsettings.Development.json
+/Fresh.WebApi/wwwroot/uploads/products/
+
+*.db
+*.db-shm
+*.db-wal
+*.bak
+*.mdf
+*.ldf
+*.pfx

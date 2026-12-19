@@ -10,14 +10,18 @@ public class FreshContextFactory : IDesignTimeDbContextFactory<FreshContext>
     {
         var optionsBuilder = new DbContextOptionsBuilder<FreshContext>();
 
-        IConfigurationRoot config = new ConfigurationBuilder()
-            .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "../Fresh.WebAPI"))
+        var cwd = Directory.GetCurrentDirectory();
+        var root = new[] { cwd, Path.Combine(cwd, "Fresh.WebApi"), Path.Combine(cwd, "../Fresh.WebApi") }
+            .First(dir => File.Exists(Path.Combine(dir, "Fresh.WebApi.csproj")));
+        var env = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")
+            ?? Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
+        var config = new ConfigurationBuilder().SetBasePath(Path.GetFullPath(root))
             .AddJsonFile("appsettings.json")
-            .Build();
-
-        string connectionString =
-            config.GetConnectionString("DefaultConnection")
-            ?? throw new InvalidOperationException("Connection string not found.");
+            .AddJsonFile($"appsettings.{env}.json", optional: true).Build();
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+            ?? config.GetConnectionString("DefaultConnection");
+        if (string.IsNullOrWhiteSpace(connectionString))
+            throw new InvalidOperationException("Set ConnectionStrings__DefaultConnection for SQL Server.");
 
         optionsBuilder.UseSqlServer(connectionString);
 
