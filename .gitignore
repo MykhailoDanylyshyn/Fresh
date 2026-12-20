@@ -23,7 +23,7 @@ pnpm-debug.log*
 
 # IDE
 .idea/
-.vscode/
+**/.vscode/*
 
 # OS
 .DS_Store
@@ -33,6 +33,7 @@ Thumbs.db
 /Fresh.WebApi/appsettings.Development.json
 /Fresh.WebApi/wwwroot/uploads/products/
 
+# Databases and certificates
 *.db
 *.db-shm
 *.db-wal
