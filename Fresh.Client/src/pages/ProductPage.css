@@ -1,21 +1,87 @@
 .next-pdp {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 28px 20px 56px;
   color: #111827;
   text-align: left;
+  box-sizing: border-box;
+}
+
+.next-pdp *,
+.next-pdp *::before,
+.next-pdp *::after {
+  box-sizing: border-box;
 }
 
 .next-pdp__container {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 40px;
+  gap: 44px;
   align-items: start;
 }
 
+.next-pdp__media {
+  min-width: 0;
+}
+
+/* Галерея товару */
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-gallery__main {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 740px;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #f3f4f6;
+}
+
+.product-gallery__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-gallery__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.product-gallery__thumb {
+  width: 72px;
+  height: 96px;
+  padding: 0;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 4px;
+  background-color: #f9fafb;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.product-gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-gallery__thumb:hover,
+.product-gallery__thumb--active {
+  border-color: #111827;
+}
+
+/* Права колонка */
 .next-pdp__panel {
   position: sticky;
   top: 24px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -34,8 +100,9 @@
   flex-wrap: wrap;
   gap: 10px;
   font-size: 12px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: #6b7280;
 }
 
@@ -45,7 +112,6 @@
   line-height: 1.25;
   font-weight: 700;
   color: #111827;
-  opacity: 1;
 }
 
 .product-info__price-row {
@@ -56,14 +122,14 @@
 }
 
 .product-info__price {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   color: #111827;
 }
 
 .product-info__stock {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .product-info__stock--in {
@@ -81,10 +147,114 @@
   color: #374151;
 }
 
-.next-pdp__actions {
-  margin-top: 4px;
+/* Вибір кольору та розміру */
+.variant-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
+.variant-selector__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.variant-selector__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.variant-selector__label strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+.variant-selector__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.variant-selector__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.variant-selector__btn:hover:not(:disabled) {
+  border-color: #111827;
+}
+
+.variant-selector__btn--active {
+  border-color: #111827;
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.variant-selector__btn--active .variant-selector__stock {
+  color: #e5e7eb;
+}
+
+.variant-selector__btn--disabled,
+.variant-selector__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.variant-selector__stock {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.variant-selector__hint {
+  margin: 0;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* Кнопка додавання в кошик */
+.next-pdp__actions {
+  margin-top: 2px;
+}
+
+.next-pdp__actions button {
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid #111827;
+  border-radius: 4px;
+  background-color: #111827;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.next-pdp__actions button:hover:not(:disabled) {
+  background-color: #1f2937;
+}
+
+.next-pdp__actions button:disabled {
+  background-color: #9ca3af;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Акордеон доставки */
 .next-pdp__accordions {
   margin-top: 4px;
   border-top: 1px solid #e5e7eb;
@@ -123,5 +293,9 @@
 
   .next-pdp__panel {
     position: static;
+  }
+
+  .product-gallery__main {
+    max-height: 520px;
   }
 }
