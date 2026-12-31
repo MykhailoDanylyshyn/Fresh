@@ -1,4 +1,5 @@
 ﻿using Fresh.Application.DTOs;
+using Fresh.Application.Carts.DTOs;
 using Fresh.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -24,7 +25,6 @@ public sealed class CartController : ControllerBase
     public async Task<ActionResult<CartDTO>> GetCart()
     {
         var userId = GetUserId();
-
         var cart = await _cartService.GetCart(userId);
 
         return Ok(cart ?? new CartDTO());
@@ -33,7 +33,7 @@ public sealed class CartController : ControllerBase
     // Додавання товару до кошика
     [HttpPost("items")]
     public async Task<ActionResult<CartDTO>> AddItem(
-        [FromBody] CartItemRequest request)
+        [FromBody] CartItemRequestDto request)
     {
         if (request.ProductSizeId <= 0 || request.Quantity <= 0)
             return BadRequest(new { message = "Некоректні дані товару." });
@@ -46,6 +46,37 @@ public sealed class CartController : ControllerBase
                 request.Quantity);
 
             var cart = await _cartService.GetCart(GetUserId());
+
+            return Ok(cart ?? new CartDTO());
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    // Об'єднання гостьового кошика з кошиком авторизованого користувача
+    [HttpPost("merge")]
+    public async Task<ActionResult<CartDTO>> MergeCart(
+        [FromBody] List<CartItemRequestDto> items)
+    {
+        if (items == null)
+            return BadRequest(new { message = "Кошик порожній або має некоректний формат." });
+
+        if (items.Any(i => i.ProductSizeId <= 0 || i.Quantity <= 0))
+            return BadRequest(new { message = "Некоректні дані товару." });
+
+        try
+        {
+            var userId = GetUserId();
+
+            await _cartService.MergeCart(userId, items);
+
+            var cart = await _cartService.GetCart(userId);
 
             return Ok(cart ?? new CartDTO());
         }
@@ -128,11 +159,5 @@ public sealed class CartController : ControllerBase
     }
 }
 
-// DTO для додавання товару
-public sealed record CartItemRequest(
-    int ProductSizeId,
-    int Quantity);
-
-// DTO для зміни кількості
-public sealed record UpdateCartItemRequest(
-    int Quantity);
+// DTO для зміни кількості товару
+public sealed record UpdateCartItemRequest(int Quantity);
