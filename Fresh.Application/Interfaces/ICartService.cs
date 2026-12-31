@@ -1,4 +1,5 @@
 ﻿using Fresh.Application.DTOs;
+using Fresh.Application.Carts.DTOs;
 
 namespace Fresh.Application.Interfaces
 {
@@ -13,5 +14,8 @@ namespace Fresh.Application.Interfaces
         Task RemoveCartItem(int userId, int cartItemId);
 
         Task ClearCart(int userId);
+
+        // Об'єднання гостьового кошика з кошиком користувача
+        Task MergeCart(int userId, IEnumerable<CartItemRequestDto> items);
     }
 }
