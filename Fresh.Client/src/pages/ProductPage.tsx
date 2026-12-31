@@ -9,6 +9,7 @@ import { ProductVariantSelector } from '../components/ProductVariantSelector';
 import type { ProductDetails } from '../types/product';
 import { useLanguage } from '../i18n/LanguageContext';
 import './ProductPage.css';
+import { addGuestCartItem } from '../api/guestCart';
 
 interface ProductPageProps {
   productId: number;
@@ -131,13 +132,41 @@ export function ProductPage({ productId, apiBaseUrl = API_ORIGIN }: ProductPageP
                   // Находит выбранный размер по ID
                   product.sizes.find((s) => s.sizeId === selectedSizeId) ?? null
                 }
-                onAddToCart={async ({ productSizeId, quantity }) => {
-                  if (!getAuthToken()) throw new Error(t('auth.loginTitle'));
-                  await apiRequest('/api/cart/items', {
-                    method: 'POST', body: JSON.stringify({ productSizeId, quantity })
-                  });
-                  await cache.invalidateQueries({ queryKey: ['cart'] });
-                }}
+
+onAddToCart={async ({ productSizeId, quantity, sizeName }) => {
+  // Отримуємо дані вибраного розміру
+  const selectedSize = product.sizes.find(
+    (s) => s.productSizeId === productSizeId
+  );
+
+  if (!selectedSize) {
+    throw new Error('Вибраний розмір не знайдено.');
+  }
+
+  if (getAuthToken()) {
+    // Додаємо товар до кошика авторизованого користувача
+    await apiRequest('/api/cart/items', {
+      method: 'POST',
+      body: JSON.stringify({ productSizeId, quantity }),
+    });
+
+    await cache.invalidateQueries({ queryKey: ['cart'] });
+  } else {
+    // Додаємо товар до гостьового кошика
+    addGuestCartItem({
+      productSizeId,
+      productName: product.productName,
+      sizeName,
+      unitPrice: product.price,
+      quantity,
+      stockQuantity: selectedSize.stockQuantity,
+      productImageURL: product.images[0]?.productImageURL ?? null,
+    });
+  }
+}}
+
+
+
               />
             </div>
 
