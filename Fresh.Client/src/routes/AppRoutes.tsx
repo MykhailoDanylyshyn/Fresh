@@ -1,3 +1,4 @@
+import { WishlistPage } from '../components/Wishlist';
 import { useParams } from "react-router-dom";
 import { ProductPage } from "../pages/ProductPage";
 import CartPage from "../pages/CartPage";
@@ -15,6 +16,7 @@ function ProductRoute() { return <ProductPage productId={Number(useParams().id)}
 export default function AppRoutes() {
     return (
         <Routes>
+            <Route path="/wishlist" element={<WishlistPage />} />
             <Route path="/catalog" element={<HomePage />} />
             <Route path="/products/:id" element={<ProductRoute />} />
             <Route path="/cart" element={<CartPage />} />

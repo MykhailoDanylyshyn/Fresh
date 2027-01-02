@@ -1,6 +1,7 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest, getAuthToken, getAuthUser } from '../api/httpClient';
+import { API_ORIGIN } from '../api/axiosInstance';
 import { useLanguage } from '../i18n/LanguageContext';
 import './Wishlist.css';
 
@@ -32,6 +33,16 @@ function Heart({ active = false }) {
   </svg>;
 }
 
+export function WishlistLink() {
+  const { t } = useLanguage();
+  const { query } = useWishlist();
+  const count = query.data?.length ?? 0;
+  return <Link className="wish-link" to="/wishlist" title={t('wish.title')}
+    aria-label={t('wish.title') + ' (' + count + ')'}>
+    <Heart />{count > 0 && <span>{count}</span>}
+  </Link>;
+}
+
 export function WishlistButton({ id }: { id: number }) {
   const { t } = useLanguage();
   const navigate = useNavigate();
@@ -55,3 +66,25 @@ export function WishlistButton({ id }: { id: number }) {
   </div>;
 }
 
+export function WishlistPage() {
+  const { t, lang } = useLanguage();
+  const { userId, query } = useWishlist();
+  return <main className="shop wishlist">
+    <h1>{t('wish.title')}</h1>
+    {!userId ? <Link to="/login" state={{ wishlistReturn: '/wishlist' }}>{t('wish.login')}</Link>
+      : query.isPending ? <p>{t('common.loading')}</p>
+      : query.isError ? <p role="alert">{t('common.error')} <Link to="/login">{t('wish.login')}</Link></p>
+      : !query.data.length ? <p>{t('wish.empty')}</p>
+      : <section className="products">{query.data.map(p =>
+          <article className="wish-card" key={p.productId}>
+            <Link to={'/products/' + p.productId}>
+              {p.mainImageUrl && <img src={new URL(p.mainImageUrl, API_ORIGIN).href} alt="" />}
+              <strong>{p.brandName}</strong><p>{p.productName}</p>
+              {p.price.toLocaleString(lang, { style: 'currency', currency: 'UAH' })}
+              {!p.inStock && <p>{t('wish.out')}</p>}
+            </Link>
+            <WishlistButton id={p.productId} />
+          </article>)}</section>}
+    <p><Link to="/catalog">{t('catalog.title')}</Link></p>
+  </main>;
+}
