@@ -66,11 +66,10 @@ export function WishlistButton({ id }: { id: number }) {
   </div>;
 }
 
-export function WishlistPage() {
+export function WishlistContent() {
   const { t, lang } = useLanguage();
   const { userId, query } = useWishlist();
-  return <main className="shop wishlist">
-    <h1>{t('wish.title')}</h1>
+  return <>
     {!userId ? <Link to="/login" state={{ wishlistReturn: '/wishlist' }}>{t('wish.login')}</Link>
       : query.isPending ? <p>{t('common.loading')}</p>
       : query.isError ? <p role="alert">{t('common.error')} <Link to="/login">{t('wish.login')}</Link></p>
@@ -86,5 +85,13 @@ export function WishlistPage() {
             <WishlistButton id={p.productId} />
           </article>)}</section>}
     <p><Link to="/catalog">{t('catalog.title')}</Link></p>
+  </>;
+}
+
+export function WishlistPage() {
+  const { t } = useLanguage();
+  return <main className="shop wishlist">
+    <h1>{t('wish.title')}</h1>
+    <WishlistContent />
   </main>;
 }
