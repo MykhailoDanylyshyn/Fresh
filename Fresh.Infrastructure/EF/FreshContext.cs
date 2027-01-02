@@ -28,10 +28,17 @@ namespace Fresh.Infrastructure.EF
         public DbSet<CollectionProduct> CollectionProducts => Set<CollectionProduct>();
         public DbSet<Cart> Carts => Set<Cart>();
         public DbSet<CartItem> CartItems => Set<CartItem>();
+        public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<WishlistItem>(item =>
+            {
+                item.HasKey(i => new { i.UserId, i.ProductId });
+                item.HasOne<User>().WithMany().HasForeignKey(i => i.UserId);
+                item.HasOne(i => i.Product).WithMany().HasForeignKey(i => i.ProductId);
+            });
 
             // Забезпечуємо унікальність коду товару
             modelBuilder.Entity<Product>()
