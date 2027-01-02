@@ -9,6 +9,7 @@ import { ProductVariantSelector } from '../components/ProductVariantSelector';
 import type { ProductDetails } from '../types/product';
 import { useLanguage } from '../i18n/LanguageContext';
 import './ProductPage.css';
+import { addGuestCartItem } from '../api/guestCart';
 
 interface ProductPageProps {
   productId: number;
@@ -49,31 +50,30 @@ export function ProductPage({ productId, apiBaseUrl = API_ORIGIN }: ProductPageP
     setLoading(true);
     setError(null);
 
-    // Запрашивает детали товара с бэкенда
-    fetch(`${apiBaseUrl}/api/products/${productId}`, {
-      signal: controller.signal,
-      headers: { 'Accept-Language': lang },
-    })
-      .then(async (res) => {
+    // StrictMode може одразу скасувати перший запуск ефекту.
+    queueMicrotask(async () => {
+      if (controller.signal.aborted) return;
+      try {
+        const res = await fetch(`${apiBaseUrl}/api/products/${productId}`, {
+          signal: controller.signal,
+          headers: { 'Accept-Language': lang },
+        });
         if (!res.ok) {
           throw new Error(res.status === 404 ? t('product.notFound') : t('product.loadError'));
         }
-        return (await res.json()) as ProductDetails;
-      })
-      // Сохраняет полученный товар и завершает загрузку
-      .then((data) => {
+        const data = (await res.json()) as ProductDetails;
+        if (controller.signal.aborted) return;
         setProduct({ ...data, images: data.images.map(image => ({
           ...image, productImageURL: new URL(image.productImageURL, apiBaseUrl || location.origin).href
         })) });
-        setLoading(false);
-      })
-      // Обрабатывает ошибки сети и HTTP-статуса, игнорируя прерванные запросы
-      .catch((err: unknown) => {
+      } catch (err) {
         if (controller.signal.aborted) return;
         setError(err instanceof TypeError ? t('error.network') : err instanceof Error ? err.message : t('product.loadError'));
         setProduct(null);
-        setLoading(false);
-      });
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    });
 
     // Прерывает активный fetch при обновлении эффекта или выходе со страницы
     return () => controller.abort();
@@ -131,13 +131,41 @@ export function ProductPage({ productId, apiBaseUrl = API_ORIGIN }: ProductPageP
                   // Находит выбранный размер по ID
                   product.sizes.find((s) => s.sizeId === selectedSizeId) ?? null
                 }
-                onAddToCart={async ({ productSizeId, quantity }) => {
-                  if (!getAuthToken()) throw new Error(t('auth.loginTitle'));
-                  await apiRequest('/api/cart/items', {
-                    method: 'POST', body: JSON.stringify({ productSizeId, quantity })
-                  });
-                  await cache.invalidateQueries({ queryKey: ['cart'] });
-                }}
+
+onAddToCart={async ({ productSizeId, quantity, sizeName }) => {
+  // Отримуємо дані вибраного розміру
+  const selectedSize = product.sizes.find(
+    (s) => s.productSizeId === productSizeId
+  );
+
+  if (!selectedSize) {
+    throw new Error('Вибраний розмір не знайдено.');
+  }
+
+  if (getAuthToken()) {
+    // Додаємо товар до кошика авторизованого користувача
+    await apiRequest('/api/cart/items', {
+      method: 'POST',
+      body: JSON.stringify({ productSizeId, quantity }),
+    });
+
+    await cache.invalidateQueries({ queryKey: ['cart'] });
+  } else {
+    // Додаємо товар до гостьового кошика
+    addGuestCartItem({
+      productSizeId,
+      productName: product.productName,
+      sizeName,
+      unitPrice: product.price,
+      quantity,
+      stockQuantity: selectedSize.stockQuantity,
+      productImageURL: product.images[0]?.productImageURL ?? null,
+    });
+  }
+}}
+
+
+
               />
             </div>
 

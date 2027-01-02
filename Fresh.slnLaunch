@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Fresh.WebApi\\Fresh.WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Fresh.Admin\\Fresh.Admin.esproj",
+        "Action": "Start",
+        "DebugTarget": "Google Chrome"
+      },
+      {
+        "Path": "Fresh.Client\\Fresh.Client.esproj",
+        "Action": "Start",
+        "DebugTarget": "Google Chrome"
+      }
+    ]
+  }
+]

@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { ProductPage } from "../pages/ProductPage";
 import CartPage from "../pages/CartPage";
 import HomePage from "../pages/HomePage";
+import CheckoutPage from "../pages/CheckoutPage";
 import { Routes, Route } from "react-router-dom";
 
 import { LoginPage } from '../pages/LoginPage';
@@ -17,6 +18,7 @@ export default function AppRoutes() {
             <Route path="/catalog" element={<HomePage />} />
             <Route path="/products/:id" element={<ProductRoute />} />
             <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/" element={<HomePage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/login" element={<LoginPage />} />
@@ -24,6 +26,7 @@ export default function AppRoutes() {
              {/* Сторінки брендів */}
             <Route path="/brands/all" element={<AllBrandsPage />} />
             <Route path="/brands" element={<BrandsPage />} />
+
         </Routes>
     );
 }
