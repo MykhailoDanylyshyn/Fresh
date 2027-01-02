@@ -1,3 +1,4 @@
+import { WishlistButton } from '../components/Wishlist';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiRequest } from '../api/httpClient';
@@ -53,10 +54,10 @@ export default function HomePage() {
       : <>
         <p>{data.totalCount ? t('catalog.results', { count: data.totalCount }) : t('catalog.noResults')}</p>
         <section className="products">{data.products.map(p =>
-          <Link key={p.productId} to={'/products/' + p.productId}>
+          <article key={p.productId} className="wish-card"><Link to={'/products/' + p.productId}>
             {p.mainImageUrl && <img src={new URL(p.mainImageUrl, API_ORIGIN).href} alt="" />}
             <strong>{p.brandName}</strong><p>{p.productName}</p>{p.price.toFixed(2)}
-          </Link>)}</section>
+          </Link><WishlistButton id={p.productId} /></article>)}</section>
         {data.page > 1 && <button onClick={() => change('page', String(data.page - 1))}>{t('common.back')}</button>}
         {data.page < data.totalPages && <button onClick={() => change('page', String(data.page + 1))}>{t('common.next')}</button>}
       </>}

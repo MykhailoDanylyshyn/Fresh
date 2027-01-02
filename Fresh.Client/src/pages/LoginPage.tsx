@@ -1,6 +1,6 @@
 
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { loginUser } from '../api/authApi';
 import { saveAuthSession, apiRequest } from '../api/httpClient';
 import { getGuestCart, clearGuestCart } from '../api/guestCart';
@@ -10,6 +10,7 @@ import './AuthPages.css';
 
 export function LoginPage() {
     const navigate = useNavigate();
+    const back = useLocation().state?.wishlistReturn;
     const cache = useQueryClient();
     const { t } = useLanguage();
 
@@ -79,7 +80,7 @@ export function LoginPage() {
                 queryKey: ['cart'],
             });
 
-            navigate('/account', { replace: true });
+            navigate(typeof back === 'string' && /^\/(wishlist|catalog|products\/\d+)?(\?|$)/.test(back) ? back : '/account', { replace: true });
 
         } catch (err: unknown) {
             setApiError(
