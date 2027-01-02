@@ -50,31 +50,30 @@ export function ProductPage({ productId, apiBaseUrl = API_ORIGIN }: ProductPageP
     setLoading(true);
     setError(null);
 
-    // Запрашивает детали товара с бэкенда
-    fetch(`${apiBaseUrl}/api/products/${productId}`, {
-      signal: controller.signal,
-      headers: { 'Accept-Language': lang },
-    })
-      .then(async (res) => {
+    // StrictMode може одразу скасувати перший запуск ефекту.
+    queueMicrotask(async () => {
+      if (controller.signal.aborted) return;
+      try {
+        const res = await fetch(`${apiBaseUrl}/api/products/${productId}`, {
+          signal: controller.signal,
+          headers: { 'Accept-Language': lang },
+        });
         if (!res.ok) {
           throw new Error(res.status === 404 ? t('product.notFound') : t('product.loadError'));
         }
-        return (await res.json()) as ProductDetails;
-      })
-      // Сохраняет полученный товар и завершает загрузку
-      .then((data) => {
+        const data = (await res.json()) as ProductDetails;
+        if (controller.signal.aborted) return;
         setProduct({ ...data, images: data.images.map(image => ({
           ...image, productImageURL: new URL(image.productImageURL, apiBaseUrl || location.origin).href
         })) });
-        setLoading(false);
-      })
-      // Обрабатывает ошибки сети и HTTP-статуса, игнорируя прерванные запросы
-      .catch((err: unknown) => {
+      } catch (err) {
         if (controller.signal.aborted) return;
         setError(err instanceof TypeError ? t('error.network') : err instanceof Error ? err.message : t('product.loadError'));
         setProduct(null);
-        setLoading(false);
-      });
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    });
 
     // Прерывает активный fetch при обновлении эффекта или выходе со страницы
     return () => controller.abort();

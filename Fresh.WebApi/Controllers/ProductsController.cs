@@ -13,7 +13,14 @@ public sealed class ProductsController(GetProductByIdUseCase getProductByIdUseCa
         int id,
         CancellationToken cancellationToken)
     {
-        var product = await getProductByIdUseCase.ExecuteAsync(id, cancellationToken);
-        return product is null ? NotFound() : Ok(product);
+        try
+        {
+            var product = await getProductByIdUseCase.ExecuteAsync(id, cancellationToken);
+            return product is null ? NotFound() : Ok(product);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            return StatusCode(StatusCodes.Status499ClientClosedRequest);
+        }
     }
 }
