@@ -1,0 +1,344 @@
+﻿/* Основний контейнер особистого кабінету */
+.account-dashboard {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 35px;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 25px;
+    color: #222;
+}
+
+/* Бокове меню */
+.account-sidebar {
+    height: fit-content;
+    padding: 25px 20px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+}
+
+.account-sidebar__title {
+    margin: 0 0 25px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.account-sidebar__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.account-sidebar__item {
+    width: 100%;
+    padding: 13px 12px;
+    border: none;
+    background: transparent;
+    color: #222;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+    .account-sidebar__item:hover {
+        background: #f3f3f3;
+    }
+
+    .account-sidebar__item.active {
+        background: #222;
+        color: #fff;
+    }
+
+.account-sidebar__logout {
+    margin-top: 25px;
+}
+
+    .account-sidebar__logout button {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #c51e45;
+        background: #fff;
+        color: #c51e45;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+        .account-sidebar__logout button:hover {
+            background: #c51e45;
+            color: #fff;
+        }
+
+/* Основний вміст */
+.account-content {
+    min-width: 0;
+    min-height: 350px;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+}
+
+.account-content__title {
+    margin: 0 0 30px;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+/* Вкладки замовлень */
+.account-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.account-tabs__item {
+    padding: 12px 5px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #777;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+    .account-tabs__item:hover {
+        color: #222;
+    }
+
+    .account-tabs__item.active {
+        border-bottom-color: #c51e45;
+        color: #c51e45;
+        font-weight: 600;
+    }
+
+/* Повідомлення про відсутність замовлень */
+.account-empty {
+    padding: 55px 20px;
+    color: #777;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Інформація профілю */
+.account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+    .account-info p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+/* Адаптація для планшетів і телефонів */
+@media (max-width: 768px) {
+    .account-dashboard {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .account-sidebar {
+        padding: 20px;
+    }
+
+    .account-content {
+        padding: 20px 15px;
+    }
+
+    .account-content__title {
+        font-size: 23px;
+    }
+
+    .account-tabs {
+        gap: 12px;
+    }
+
+    .account-tabs__item {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .account-sidebar__title {
+        font-size: 20px;
+    }
+
+    .account-sidebar__item {
+        font-size: 14px;
+    }
+
+    .account-empty {
+        padding: 35px 10px;
+    }
+}
+
+.account-sidebar__continue {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.account-sidebar__continue-link {
+    display: block;
+    padding: 12px;
+    color: #222;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+    .account-sidebar__continue-link:hover {
+        color: #c51e45;
+    }
+
+
+.account-address-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 750px;
+}
+
+    .account-address-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: #333;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .account-address-form input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: #fff;
+        color: #222;
+        font-size: 15px;
+    }
+
+        .account-address-form input:focus {
+            outline: none;
+            border-color: #c51e45;
+        }
+
+.account-address-save {
+    grid-column: 1 / -1;
+    width: fit-content;
+    min-width: 180px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 4px;
+    background: #222;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .account-address-save:hover {
+        background: #c51e45;
+    }
+
+    .account-address-save:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+.account-address-message {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #287a42;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .account-address-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Інформація про адресу доставки */
+.account-address-info {
+    max-width: 750px;
+}
+
+.account-address-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+    .account-address-details div {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .account-address-details span {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .account-address-details strong {
+        color: #222;
+        font-size: 16px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+/* Кнопки редагування */
+.account-address-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.account-address-cancel {
+    min-width: 150px;
+    padding: 13px 22px;
+    border: 1px solid #222;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .account-address-cancel:hover {
+        background: #f3f3f3;
+    }
+
+    .account-address-cancel:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+.account-address-message {
+    margin: 0 0 18px;
+    color: #287a42;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .account-address-details {
+        grid-template-columns: 1fr;
+    }
+
+    .account-address-actions {
+        flex-direction: column;
+    }
+
+        .account-address-actions button {
+            width: 100%;
+        }
+}

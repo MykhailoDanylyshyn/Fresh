@@ -1,5 +1,4 @@
-﻿
-using Fresh.Application.DTOs;
+﻿using Fresh.Application.DTOs;
 using Fresh.Application.Carts.DTOs;
 using Fresh.Application.Interfaces;
 using Fresh.Domain.Entities;
@@ -167,6 +166,121 @@ namespace Fresh.Infrastructure.Services
             db.CartItems.RemoveRange(items);
 
             await unitOfWork.Save();
+        }
+
+        // Об'єднання гостьового кошика з кошиком авторизованого користувача
+        public async Task MergeCart(
+            int userId,
+            IEnumerable<CartItemRequestDto> items)
+        {
+            if (userId <= 0)
+                throw new ArgumentException("Некоректний користувач.");
+
+            if (items == null)
+                throw new ArgumentNullException(nameof(items));
+
+            var requestedItems = items.ToList();
+
+            if (requestedItems.Count == 0)
+                return;
+
+            // Перевіряємо вхідні дані та об'єднуємо однакові товари
+            var mergedItems = new Dictionary<int, int>();
+
+            foreach (var item in requestedItems)
+            {
+                if (item.ProductSizeId <= 0 || item.Quantity <= 0)
+                    throw new ArgumentException("Некоректні дані товару.");
+
+                if (mergedItems.TryGetValue(item.ProductSizeId, out var currentQuantity))
+                {
+                    if (item.Quantity > int.MaxValue - currentQuantity)
+                        throw new ArgumentException("Завелика кількість товару.");
+
+                    mergedItems[item.ProductSizeId] = currentQuantity + item.Quantity;
+                }
+                else
+                {
+                    mergedItems[item.ProductSizeId] = item.Quantity;
+                }
+            }
+
+            // Починаємо транзакцію для збереження цілісності кошика
+            await using var transaction = await db.Database.BeginTransactionAsync();
+
+            // Отримуємо розміри товарів із бази даних
+            var productSizes = await db.ProductSizes
+                .Where(ps => mergedItems.Keys.Contains(ps.ProductSizeId))
+                .ToDictionaryAsync(ps => ps.ProductSizeId);
+
+            if (productSizes.Count != mergedItems.Count)
+                throw new InvalidOperationException("Один або декілька товарів не знайдено.");
+
+            // Знаходимо кошик користувача
+            var cart = await db.Carts
+                .FirstOrDefaultAsync(c => c.UserId == userId);
+
+            var cartItems = cart == null
+                ? new List<CartItem>()
+                : await db.CartItems
+                    .Where(i => i.CartId == cart.CartId)
+                    .ToListAsync();
+
+            // Перевіряємо залишки всіх товарів до внесення змін
+            foreach (var item in mergedItems)
+            {
+                var productSize = productSizes[item.Key];
+
+                var existingItem = cartItems
+                    .FirstOrDefault(i => i.ProductSizeId == item.Key);
+
+                var existingQuantity = existingItem?.Quantity ?? 0;
+
+                if (existingQuantity > productSize.StockQuantity ||
+                    item.Value > productSize.StockQuantity - existingQuantity)
+                {
+                    throw new InvalidOperationException(
+                        "Недостатня кількість товару на складі.");
+                }
+            }
+
+            // Створюємо кошик, якщо його ще немає
+            if (cart == null)
+            {
+                cart = new Cart
+                {
+                    UserId = userId
+                };
+
+                await unitOfWork.Carts.Create(cart);
+                await unitOfWork.Save();
+            }
+
+            // Додаємо товари або збільшуємо їх кількість
+            foreach (var item in mergedItems)
+            {
+                var existingItem = cartItems
+                    .FirstOrDefault(i => i.ProductSizeId == item.Key);
+
+                if (existingItem != null)
+                {
+                    existingItem.Quantity += item.Value;
+                }
+                else
+                {
+                    await unitOfWork.CartItems.Create(new CartItem
+                    {
+                        CartId = cart.CartId,
+                        ProductSizeId = item.Key,
+                        Quantity = item.Value
+                    });
+                }
+            }
+
+            await unitOfWork.Save();
+
+            // Підтверджуємо транзакцію
+            await transaction.CommitAsync();
         }
     }
 }

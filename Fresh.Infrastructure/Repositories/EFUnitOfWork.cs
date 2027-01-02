@@ -1,5 +1,4 @@
-﻿
-using Fresh.Domain.Entities;
+﻿using Fresh.Domain.Entities;
 using Fresh.Infrastructure.EF;
 using Fresh.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
