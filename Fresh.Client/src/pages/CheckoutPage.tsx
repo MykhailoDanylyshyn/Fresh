@@ -172,7 +172,7 @@ export default function CheckoutPage() {
         );
     }
 
-    if (profile.isLoading || cart.isLoading) {
+    if (profile.isPending || cart.isLoading) {
         return (
             <main className="checkout-page">
                 Завантаження...

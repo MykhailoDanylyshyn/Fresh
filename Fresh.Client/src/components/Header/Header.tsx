@@ -77,7 +77,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
         : guestItems;
 
     const totalItems = isAuthenticated
-        ? cart.data?.totalItems ?? 0
+        ? cart.data?.totalItems ?? cartCount
         : guestItems.reduce((sum, item) => sum + item.quantity, 0);
 
     const totalAmount = isAuthenticated
