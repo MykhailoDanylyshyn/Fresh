@@ -2,6 +2,12 @@
 // Як додати новий текст: додай рядок у uk і такий самий ключ у en.
 
 export const uk = {
+  "wish.title": "Обране",
+  "wish.add": "Додати до обраного",
+  "wish.remove": "Видалити з обраного",
+  "wish.login": "Увійти, щоб переглянути обране",
+  "wish.empty": "В обраному ще немає товарів.",
+  "wish.out": "Немає в наявності",
   // ---------- Загальне ----------
   "common.brand": "FRESH",
   "common.slogan": "Свіжий стиль щодня",
@@ -276,6 +282,12 @@ export const uk = {
 export type TranslationKey = keyof typeof uk;
 
 export const en: Record<TranslationKey, string> = {
+  "wish.title": "Wishlist",
+  "wish.add": "Add to wishlist",
+  "wish.remove": "Remove from wishlist",
+  "wish.login": "Sign in to see your wishlist",
+  "wish.empty": "Your wishlist is empty.",
+  "wish.out": "Out of stock",
   // ---------- Common ----------
   "common.brand": "FRESH",
   "common.slogan": "Fresh style, every day",
@@ -548,6 +560,12 @@ export const en: Record<TranslationKey, string> = {
 };
 
 export const ru: Record<TranslationKey, string> = {
+  "wish.title": "Избранное",
+  "wish.add": "Добавить в избранное",
+  "wish.remove": "Убрать из избранного",
+  "wish.login": "Войти для просмотра избранного",
+  "wish.empty": "В избранном пока нет товаров.",
+  "wish.out": "Нет в наличии",
   // ---------- Общее ----------
   "common.brand": "FRESH",
   "common.slogan": "Свежий стиль каждый день",

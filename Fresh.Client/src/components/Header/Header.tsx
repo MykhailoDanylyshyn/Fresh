@@ -1,3 +1,4 @@
+import { WishlistLink } from '../Wishlist';
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
@@ -183,6 +184,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                 </Link>
 
                 <div className="actions">
+                    <WishlistLink />
                     <Link to="/account" aria-label={t("header.account")}>
                         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="8" r="4" />

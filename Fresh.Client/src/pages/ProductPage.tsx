@@ -1,3 +1,4 @@
+import { WishlistButton } from '../components/Wishlist';
 import { API_ORIGIN } from '../api/axiosInstance';
 import { apiRequest, getAuthToken } from '../api/httpClient';
 import { useQueryClient } from '@tanstack/react-query';
@@ -105,6 +106,7 @@ export function ProductPage({ productId, apiBaseUrl = API_ORIGIN }: ProductPageP
           {/* Правая колонка: информация, варианты, покупка и условия доставки */}
           <div className="next-pdp__panel">
             <ProductInfo product={product} />
+            <WishlistButton id={productId} />
 
             <div className="next-pdp__variants">
               <ProductVariantSelector

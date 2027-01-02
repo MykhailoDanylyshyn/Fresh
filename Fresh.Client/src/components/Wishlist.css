@@ -1,0 +1,13 @@
+.wish-link { position: relative; }
+.wish-link span { position: absolute; right: -9px; top: -5px; background: #ad1f48; color: white; border-radius: 20px; font: bold 12px/20px sans-serif; min-width: 20px; text-align: center; }
+.shop .products { grid-template-columns: repeat(auto-fill,minmax(min(220px,100%),1fr)); }
+.wish-card { position: relative; display: flex; }
+.shop .wish-card > a { display: block; flex: 1; min-width: 0; overflow-wrap: anywhere; border-radius: 10px; }
+.wish-card strong { display: block; padding-right: 42px; }
+.wish-card .wish-control { position: absolute; top: 8px; right: 8px; }
+.wish-control { display: flex; gap: .6rem; align-items: center; }
+.wish-control small { background: white; color: #962344; }
+.wish-control .wish-button { border: 1px solid #ddd; background: white; color: #242424; display: grid; place-items: center; padding: 0; width: 42px; height: 42px; cursor: pointer; border-radius: 50%; }
+.wish-button:hover, .wish-button[aria-pressed=true] { color: #bb1844; border-color: #bb1844; }
+.wish-button:disabled { opacity: .6; cursor: progress; }
+@media(max-width: 760px) { .actions:has(.wish-link) { gap: 12px; } }

@@ -1,3 +1,4 @@
+import { WishlistContent } from '../components/Wishlist';
 
 import { useState, useEffect, type FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
@@ -291,8 +292,8 @@ export function AccountPage() {
                         <h1 className="account-content__title">
                             Збережені товари
                         </h1>
-                        <div className="account-empty">
-                            У вас поки немає збережених товарів.
+                        <div className="shop wishlist">
+                            <WishlistContent />
                         </div>
                     </>
                 )}
